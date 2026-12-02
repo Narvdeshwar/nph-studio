@@ -60,6 +60,22 @@ const spatialExperiments = [
 
 export const heroVault = [
   {
+    id: 'hero-007',
+    name: 'Atelier-07 3D Commerce',
+    desc: 'Week 7: Real-time 3D dress drape physics, PBR fabrics, size scaling & virtual bag.',
+    color: '#FDA4AF',
+    status: 'Trending',
+    slug: '/lab/hero-007'
+  },
+  {
+    id: 'hero-006',
+    name: 'Chronos-06 Spatial',
+    desc: 'Week 6: Exploded 5-layer 3D hardware configurator, PBR finishes & sapphire glass.',
+    color: '#FF5A36',
+    status: 'Trending',
+    slug: '/lab/hero-006'
+  },
+  {
     id: 'hero-005',
     name: 'Quantum-EX 3D',
     desc: 'Week 5: 3D implied volatility surface & quantitative Greeks matrix.',
