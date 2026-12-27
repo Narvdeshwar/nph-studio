@@ -1,15 +1,17 @@
 'use client';
 import { motion } from 'framer-motion';
+import { useLanguage } from '@/lib/i18n';
 
 const techStack = ['ReactJS', 'Next.js', 'MERN', 'Node.js', 'NestJS', 'HTML/CSS', 'JavaScript', 'PostgreSQL', 'MongoDB', 'WordPress', 'Shopify'];
 const marqueeItems = [...techStack, ...techStack, ...techStack];
 
 export function TechStack() {
+  const { t } = useLanguage();
   return (
     <section className="w-full py-16 border-b border-t border-border relative z-10 overflow-hidden bg-background mt-32">
       <div className="max-w-[1400px] mx-auto px-8 sm:px-20 relative mb-8">
         <h2 className="text-xs font-bold uppercase tracking-widest text-primary">
-          Our Tech Stack
+          {t.tech.eyebrow}
         </h2>
       </div>
       

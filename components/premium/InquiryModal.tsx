@@ -3,8 +3,10 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { IconX, IconCheck } from '@tabler/icons-react';
 import { submitLead } from '@/app/actions/submitLead';
+import { useLanguage } from '@/lib/i18n';
 
 export function InquiryModal() {
+  const { lang, t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -56,7 +58,7 @@ export function InquiryModal() {
       });
 
       if (!response.success) {
-        alert(response.error || 'Failed to submit form.');
+        alert(response.error || t.inquiry.errorSubmit);
         setIsSubmitting(false);
         return;
       }
@@ -65,7 +67,7 @@ export function InquiryModal() {
       setFormData({ name: '', email: '', phone: '', budget: '', timeline: '', description: '' });
     } catch (error) {
       console.error(error);
-      alert('Something went wrong. Please try again or message us on WhatsApp.');
+      alert(t.inquiry.errorCatch);
     } finally {
       setIsSubmitting(false);
     }
@@ -111,32 +113,46 @@ export function InquiryModal() {
                   <div className="w-16 h-16 sm:w-20 sm:h-20 bg-green-500/20 text-green-500 rounded-full flex items-center justify-center mb-5">
                     <IconCheck size={36} />
                   </div>
-                  <h3 id="inquiry-modal-title" className="text-2xl sm:text-3xl font-black uppercase tracking-tighter mb-3 text-foreground">Estimate Requested</h3>
-                  <p className="text-muted text-sm sm:text-base max-w-md">We&apos;ve received your inquiry and will be in touch within 24 hours to discuss the details.</p>
+                  <h3
+                    id="inquiry-modal-title"
+                    className={`text-2xl sm:text-3xl font-black uppercase mb-3 text-foreground ${
+                      lang === 'hi' ? 'leading-[1.22] tracking-normal' : 'tracking-tighter'
+                    }`}
+                  >
+                    {t.inquiry.successTitle}
+                  </h3>
+                  <p className="text-muted text-sm sm:text-base max-w-md">{t.inquiry.successMessage}</p>
                   <button onClick={closeModal} className="mt-6 px-8 py-3.5 bg-foreground text-background rounded-full font-bold uppercase tracking-widest text-xs hover:opacity-90 transition-opacity">
-                    Close Window
+                    {t.inquiry.doneBtn}
                   </button>
                 </div>
               ) : (
                 <>
-                  <h3 id="inquiry-modal-title" className="text-2xl sm:text-3xl font-black uppercase tracking-tighter mb-1.5 text-foreground">Get an Estimate</h3>
-                  <p className="text-muted text-xs sm:text-sm mb-6">Tell us about your project and we&apos;ll get back to you with a timeline and quote.</p>
+                  <h3
+                    id="inquiry-modal-title"
+                    className={`text-2xl sm:text-3xl font-black uppercase mb-1.5 text-foreground ${
+                      lang === 'hi' ? 'leading-[1.22] tracking-normal' : 'tracking-tighter'
+                    }`}
+                  >
+                    {t.inquiry.title}
+                  </h3>
+                  <p className="text-muted text-xs sm:text-sm mb-6">{t.inquiry.subtitle}</p>
 
                   <form onSubmit={handleSubmit} className="flex flex-col gap-4 sm:gap-5">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="flex flex-col gap-1.5">
-                        <label htmlFor="inquiry-name" className="text-xs font-bold uppercase tracking-widest text-muted">Name</label>
+                        <label htmlFor="inquiry-name" className="text-xs font-bold uppercase tracking-widest text-muted">{t.inquiry.nameLabel}</label>
                         <input 
                           id="inquiry-name"
                           required
                           value={formData.name}
                           onChange={(e) => setFormData({...formData, name: e.target.value})}
                           className="bg-background border border-border rounded-xl px-4 py-2.5 sm:py-3 text-sm text-foreground focus:outline-none focus:border-primary/50 transition-colors"
-                          placeholder="Jane Doe"
+                          placeholder={t.inquiry.namePlaceholder}
                         />
                       </div>
                       <div className="flex flex-col gap-1.5">
-                        <label htmlFor="inquiry-email" className="text-xs font-bold uppercase tracking-widest text-muted">Email Address</label>
+                        <label htmlFor="inquiry-email" className="text-xs font-bold uppercase tracking-widest text-muted">{t.inquiry.emailLabel}</label>
                         <input 
                           id="inquiry-email"
                           required
@@ -144,13 +160,13 @@ export function InquiryModal() {
                           value={formData.email}
                           onChange={(e) => setFormData({...formData, email: e.target.value})}
                           className="bg-background border border-border rounded-xl px-4 py-2.5 sm:py-3 text-sm text-foreground focus:outline-none focus:border-primary/50 transition-colors"
-                          placeholder="jane@example.com"
+                          placeholder={t.inquiry.emailPlaceholder}
                         />
                       </div>
                     </div>
 
                     <div className="flex flex-col gap-1.5">
-                      <label htmlFor="inquiry-phone" className="text-xs font-bold uppercase tracking-widest text-muted">Phone / WhatsApp</label>
+                      <label htmlFor="inquiry-phone" className="text-xs font-bold uppercase tracking-widest text-muted">{t.inquiry.phoneLabel}</label>
                       <input 
                         id="inquiry-phone"
                         required
@@ -158,28 +174,27 @@ export function InquiryModal() {
                         value={formData.phone}
                         onChange={(e) => setFormData({...formData, phone: e.target.value})}
                         className="bg-background border border-border rounded-xl px-4 py-2.5 sm:py-3 text-sm text-foreground focus:outline-none focus:border-primary/50 transition-colors"
-                        placeholder="+91 98765 43210"
+                        placeholder={t.inquiry.phonePlaceholder}
                       />
                     </div>
 
                     <div className="flex flex-col gap-1.5">
-                      <label htmlFor="inquiry-service" className="text-xs font-bold uppercase tracking-widest text-muted">Service Needed</label>
+                      <label htmlFor="inquiry-service" className="text-xs font-bold uppercase tracking-widest text-muted">{t.inquiry.serviceLabel}</label>
                       <select 
                         id="inquiry-service"
                         value={selectedService}
                         onChange={(e) => setSelectedService(e.target.value)}
                         className="bg-background border border-border rounded-xl px-4 py-2.5 sm:py-3 text-sm text-foreground focus:outline-none focus:border-primary/50 transition-colors appearance-none cursor-pointer"
                       >
-                        <option>Landing Page</option>
-                        <option>Full-Stack MVP</option>
-                        <option>AI / RAG Integration</option>
-                        <option>Custom Development</option>
+                        {t.inquiry.serviceOptions.map((opt) => (
+                          <option key={opt.value} value={opt.value}>{opt.label}</option>
+                        ))}
                       </select>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="flex flex-col gap-1.5">
-                        <label htmlFor="inquiry-budget" className="text-xs font-bold uppercase tracking-widest text-muted">Estimated Budget</label>
+                        <label htmlFor="inquiry-budget" className="text-xs font-bold uppercase tracking-widest text-muted">{t.inquiry.budgetLabel}</label>
                         <select 
                           id="inquiry-budget"
                           required
@@ -187,15 +202,14 @@ export function InquiryModal() {
                           onChange={(e) => setFormData({...formData, budget: e.target.value})}
                           className="bg-background border border-border rounded-xl px-4 py-2.5 sm:py-3 text-sm text-foreground focus:outline-none focus:border-primary/50 transition-colors appearance-none cursor-pointer"
                         >
-                          <option value="" disabled>Select Budget...</option>
-                          <option>₹20K - ₹50K</option>
-                          <option>₹50K - ₹1.5L</option>
-                          <option>₹1.5L - ₹5L</option>
-                          <option>₹5L+</option>
+                          <option value="" disabled>{t.inquiry.budgetPlaceholder}</option>
+                          {t.inquiry.budgetOptions.map((opt) => (
+                            <option key={opt.value} value={opt.value}>{opt.label}</option>
+                          ))}
                         </select>
                       </div>
                       <div className="flex flex-col gap-1.5">
-                        <label htmlFor="inquiry-timeline" className="text-xs font-bold uppercase tracking-widest text-muted">Timeline</label>
+                        <label htmlFor="inquiry-timeline" className="text-xs font-bold uppercase tracking-widest text-muted">{t.inquiry.timelineLabel}</label>
                         <select 
                           id="inquiry-timeline"
                           required
@@ -203,24 +217,23 @@ export function InquiryModal() {
                           onChange={(e) => setFormData({...formData, timeline: e.target.value})}
                           className="bg-background border border-border rounded-xl px-4 py-2.5 sm:py-3 text-sm text-foreground focus:outline-none focus:border-primary/50 transition-colors appearance-none cursor-pointer"
                         >
-                          <option value="" disabled>Select Timeline...</option>
-                          <option>ASAP (Rush)</option>
-                          <option>1-3 Weeks</option>
-                          <option>1-2 Months</option>
-                          <option>Flexible</option>
+                          <option value="" disabled>{t.inquiry.timelinePlaceholder}</option>
+                          {t.inquiry.timelineOptions.map((opt) => (
+                            <option key={opt.value} value={opt.value}>{opt.label}</option>
+                          ))}
                         </select>
                       </div>
                     </div>
 
                     <div className="flex flex-col gap-1.5">
-                      <label htmlFor="inquiry-desc" className="text-xs font-bold uppercase tracking-widest text-muted">Project Description (Optional)</label>
+                      <label htmlFor="inquiry-desc" className="text-xs font-bold uppercase tracking-widest text-muted">{t.inquiry.detailsLabel}</label>
                       <textarea 
                         id="inquiry-desc"
                         rows={3}
                         value={formData.description}
                         onChange={(e) => setFormData({...formData, description: e.target.value})}
                         className="bg-background border border-border rounded-xl px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-primary/50 transition-colors min-h-[70px] max-h-[140px] resize-y"
-                        placeholder="Briefly describe your goals..."
+                        placeholder={t.inquiry.detailsPlaceholder}
                       />
                     </div>
 
@@ -232,7 +245,7 @@ export function InquiryModal() {
                       {isSubmitting ? (
                         <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                       ) : (
-                        'Request Estimate'
+                        t.inquiry.submitBtn
                       )}
                     </button>
                   </form>

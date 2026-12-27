@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SiteLayout } from "@/components/SiteLayout";
+import { LanguageProvider } from "@/lib/i18n";
 
 const googleSans = localFont({
   src: [
@@ -28,6 +30,13 @@ const googleSans = localFont({
     },
   ],
   variable: "--font-google-sans",
+  display: "swap",
+});
+
+const devanagariFont = Noto_Sans_Devanagari({
+  subsets: ["devanagari", "latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  variable: "--font-devanagari",
   display: "swap",
 });
 
@@ -80,6 +89,7 @@ export const metadata: Metadata = {
 };
 
 import { InquiryModal } from "@/components/premium/InquiryModal";
+import { LanguageModal } from "@/components/premium/LanguageModal";
 import Script from "next/script";
 
 export default function RootLayout({
@@ -119,7 +129,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${googleSans.variable} h-full antialiased`}
+      className={`${googleSans.variable} ${devanagariFont.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
@@ -128,10 +138,13 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground" suppressHydrationWarning>
         <Analytics />
-        <InquiryModal />
-        <SiteLayout>
-          <main className="flex-1 flex flex-col relative z-10">{children}</main>
-        </SiteLayout>
+        <LanguageProvider>
+          <LanguageModal />
+          <InquiryModal />
+          <SiteLayout>
+            <main className="flex-1 flex flex-col relative z-10">{children}</main>
+          </SiteLayout>
+        </LanguageProvider>
         
         {/* Advanced SEO Structured Data */}
         <Script

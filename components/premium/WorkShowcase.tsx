@@ -12,14 +12,18 @@ import {
   IconChevronRight,
   IconExternalLink,
 } from '@tabler/icons-react';
+import { useLanguage } from '@/lib/i18n';
 
 export function WorkShowcase() {
+  const { lang, t } = useLanguage();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
   const total = caseStudies.length;
-  const activeStudy = caseStudies[currentIndex];
+  const rawStudy = caseStudies[currentIndex];
+  const localizedStudy = t.workShowcase.studies[rawStudy.slug];
+  const activeStudy = localizedStudy ? { ...rawStudy, ...localizedStudy } : rawStudy;
 
   // Auto-cycle through projects every 6.5 seconds, paused when hovering
   useEffect(() => {
@@ -98,7 +102,7 @@ export function WorkShowcase() {
             <div className="flex items-center justify-between gap-4 mb-6">
               <div className="flex items-center gap-3">
                 <span className="font-mono text-xs font-bold tracking-wider text-neutral-500">
-                  PROJ 0{currentIndex + 1} / 0{total}
+                  {t.workShowcase.projPrefix} 0{currentIndex + 1} / 0{total}
                 </span>
 
                 <span
@@ -149,7 +153,13 @@ export function WorkShowcase() {
                 transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
               >
                 {/* HUGE BOLD TITLE (Google Sans uppercase) */}
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-neutral-900 tracking-tight leading-[0.95] uppercase mb-4">
+                <h1
+                  className={`text-4xl sm:text-5xl lg:text-6xl font-black text-neutral-900 uppercase mb-4 ${
+                    lang === 'hi'
+                      ? 'leading-[1.22] tracking-normal'
+                      : 'tracking-tight leading-[0.95]'
+                  }`}
+                >
                   {activeStudy.title}
                 </h1>
 
@@ -162,7 +172,7 @@ export function WorkShowcase() {
                 <div className="bg-white/85 backdrop-blur-md rounded-2xl p-5 sm:p-6 border border-black/[0.06] shadow-[0_4px_24px_rgba(0,0,0,0.03)] space-y-4 mb-6">
                   <div>
                     <span className="text-[10px] font-mono font-bold tracking-widest text-neutral-400 uppercase block mb-1">
-                      The Challenge:
+                      {t.workShowcase.challengeLabel}
                     </span>
                     <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
                       {activeStudy.problem}
@@ -174,7 +184,7 @@ export function WorkShowcase() {
                       className="text-[10px] font-mono font-bold tracking-widest uppercase block mb-1"
                       style={{ color: activeStudy.color }}
                     >
-                      Our Engineering Solution:
+                      {t.workShowcase.solutionLabel}
                     </span>
                     <p className="text-xs sm:text-sm text-neutral-800 leading-relaxed font-medium">
                       {activeStudy.solution}
@@ -208,7 +218,7 @@ export function WorkShowcase() {
                 {activeStudy.techStack && (
                   <div className="flex flex-wrap items-center gap-2 mb-8">
                     <span className="text-[11px] font-mono text-neutral-400 font-bold uppercase mr-1">
-                      Stack:
+                      {t.workShowcase.stackLabel}
                     </span>
                     {activeStudy.techStack.map((tech, i) => (
                       <span
@@ -230,7 +240,7 @@ export function WorkShowcase() {
                       rel="noopener noreferrer"
                       className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider bg-neutral-900 hover:bg-black text-white transition-all shadow-md hover:scale-[1.02]"
                     >
-                      <span>Visit Live Platform</span>
+                      <span>{t.workShowcase.visitLive}</span>
                       <IconArrowUpRight
                         size={16}
                         className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
@@ -242,7 +252,7 @@ export function WorkShowcase() {
                     href={`/work/${activeStudy.slug}`}
                     className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider bg-white hover:bg-neutral-50 text-neutral-900 border border-neutral-300 hover:border-neutral-900 transition-all shadow-2xs"
                   >
-                    <span>Full Case Study</span>
+                    <span>{t.workShowcase.fullCaseStudy}</span>
                     <IconArrowRight
                       size={15}
                       className="group-hover:translate-x-1 transition-transform"
@@ -253,14 +263,14 @@ export function WorkShowcase() {
                   <div className="flex items-center gap-2 ml-auto">
                     <button
                       onClick={handlePrev}
-                      aria-label="Previous project"
+                      aria-label={t.workShowcase.prevLabel}
                       className="w-10 h-10 rounded-full bg-white hover:bg-neutral-100 border border-neutral-200 text-neutral-700 flex items-center justify-center transition-all shadow-2xs active:scale-95"
                     >
                       <IconChevronLeft size={18} />
                     </button>
                     <button
                       onClick={handleNext}
-                      aria-label="Next project"
+                      aria-label={t.workShowcase.nextLabel}
                       className="w-10 h-10 rounded-full bg-white hover:bg-neutral-100 border border-neutral-200 text-neutral-700 flex items-center justify-center transition-all shadow-2xs active:scale-95"
                     >
                       <IconChevronRight size={18} />
@@ -308,7 +318,7 @@ export function WorkShowcase() {
                     <div className="flex items-center gap-1.5">
                       <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                       <span className="font-mono text-[9px] font-bold text-emerald-400 uppercase tracking-widest">
-                        LIVE
+                        {t.workShowcase.liveBadge}
                       </span>
                     </div>
                   </div>
@@ -342,12 +352,12 @@ export function WorkShowcase() {
                       <div className="w-full h-full flex flex-col justify-between p-6 bg-gradient-to-br from-neutral-900 to-black text-white">
                         <div className="space-y-2">
                           <span className="font-mono text-xs uppercase tracking-widest text-neutral-400">
-                            Digital Product Architecture
+                            {t.workShowcase.fallbackSubtitle}
                           </span>
                           <h3 className="text-2xl font-black">{activeStudy.title}</h3>
                         </div>
                         <div className="p-4 rounded-xl bg-white/5 border border-white/10 font-mono text-xs text-neutral-300">
-                          {activeStudy.clientOutcome || 'Engineered for sub-second response times'}
+                          {activeStudy.clientOutcome || t.workShowcase.fallbackOutcome}
                         </div>
                       </div>
                     )}
@@ -360,7 +370,7 @@ export function WorkShowcase() {
                           style={{ backgroundColor: activeStudy.color || '#22C55E' }}
                         />
                         <span className="font-mono text-[10px] sm:text-xs font-medium text-neutral-200">
-                          {activeStudy.clientOutcome || 'Client Outcome: Sub-second Page Load'}
+                          {activeStudy.clientOutcome || t.workShowcase.clientOutcomeFallback}
                         </span>
                       </div>
                     </div>
@@ -375,7 +385,7 @@ export function WorkShowcase() {
                         aria-label={`Open ${activeStudy.title} in new tab`}
                       >
                         <span className="bg-white text-neutral-900 px-4 py-2 rounded-full font-mono text-xs font-bold uppercase tracking-wider shadow-xl flex items-center gap-1.5 transform translate-y-2 group-hover:translate-y-0 transition-transform">
-                          <span>Inspect Live</span>
+                          <span>{t.workShowcase.inspectLive}</span>
                           <IconExternalLink size={14} />
                         </span>
                       </a>
@@ -392,16 +402,17 @@ export function WorkShowcase() {
         <div className="mt-14 pt-8 border-t border-neutral-200/80">
           <div className="flex items-center justify-between mb-3">
             <span className="font-mono text-[10px] uppercase tracking-widest font-bold text-neutral-400">
-              Browse All Production Engagements
+              {t.workShowcase.browseAll}
             </span>
             <span className="font-mono text-[10px] text-neutral-400">
-              {currentIndex + 1} of {total} Selected
+              {currentIndex + 1} / {total} {t.workShowcase.ofSelected}
             </span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
             {caseStudies.map((study, idx) => {
               const isSelected = idx === currentIndex;
+              const studyTitle = t.workShowcase.studies[study.slug]?.title ?? study.title;
               return (
                 <button
                   key={study.slug}
@@ -432,7 +443,7 @@ export function WorkShowcase() {
                       isSelected ? 'text-neutral-900' : 'text-neutral-600'
                     }`}
                   >
-                    {study.title}
+                    {studyTitle}
                   </div>
                 </button>
               );

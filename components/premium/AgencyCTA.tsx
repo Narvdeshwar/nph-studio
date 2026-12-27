@@ -2,8 +2,10 @@
 import { motion } from 'framer-motion';
 import { IconArrowUpRight, IconBrandWhatsapp, IconClock, IconShieldCheck, IconCode, IconRocket } from '@tabler/icons-react';
 import { Magnetic } from '@/components/premium/Magnetic';
+import { useLanguage } from '@/lib/i18n';
 
 export function AgencyCTA() {
+  const { t, lang } = useLanguage();
   const handleOpenInquiry = () => {
     window.dispatchEvent(new CustomEvent('open-inquiry-modal'));
   };
@@ -26,7 +28,7 @@ export function AgencyCTA() {
             className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 text-primary px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-widest mb-8"
           >
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            Now Booking Q1/Q2 Sprint Cycles
+            {t.cta.badge}
           </motion.div>
 
           <motion.h2
@@ -34,10 +36,10 @@ export function AgencyCTA() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tighter text-foreground leading-[0.92] max-w-4xl mx-auto mb-6"
+            className={`text-4xl sm:text-6xl lg:text-7xl font-black uppercase text-foreground max-w-4xl mx-auto mb-6 ${lang === 'hi' ? 'leading-[1.22] tracking-normal' : 'leading-[0.92] tracking-tighter'}`}
           >
-            Ready To Ship Your <br />
-            <span className="text-primary">Next Digital Advantage?</span>
+            {t.cta.heading1} <br />
+            <span className="text-primary">{t.cta.heading2}</span>
           </motion.h2>
 
           <motion.p
@@ -47,7 +49,7 @@ export function AgencyCTA() {
             transition={{ delay: 0.2 }}
             className="text-muted text-base sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed font-medium"
           >
-            We take on a limited number of clients per sprint to guarantee senior technical attention, weekly live staging demos, and rapid turnaround.
+            {t.cta.desc}
           </motion.p>
 
           <motion.div
@@ -64,7 +66,7 @@ export function AgencyCTA() {
                 aria-label="Start your project with NPH Studio"
                 className="w-full sm:w-auto bg-primary hover:bg-[#E04D2D] text-white px-8 py-4 sm:py-5 rounded-full font-bold uppercase tracking-widest text-xs sm:text-sm hover:scale-105 active:scale-95 transition-all shadow-[0_0_40px_rgba(255,90,54,0.35)] flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>Start Your Project</span>
+                <span>{t.cta.startBtn}</span>
                 <IconArrowUpRight size={18} />
               </button>
             </Magnetic>
@@ -78,7 +80,7 @@ export function AgencyCTA() {
                 className="w-full sm:w-auto bg-surface border border-border px-8 py-4 sm:py-5 rounded-full font-bold uppercase tracking-widest text-xs sm:text-sm hover:bg-green-500/10 hover:border-green-500 hover:text-green-600 active:scale-95 transition-all text-foreground/80 hover:text-foreground flex items-center justify-center gap-2"
               >
                 <IconBrandWhatsapp size={18} className="text-green-500" />
-                <span>Chat on WhatsApp</span>
+                <span>{t.cta.whatsappBtn}</span>
               </a>
             </Magnetic>
           </motion.div>
@@ -87,19 +89,19 @@ export function AgencyCTA() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-10 border-t border-border/70 text-left sm:text-center">
             <div className="flex items-center gap-2.5 justify-start sm:justify-center">
               <IconClock size={18} className="text-primary shrink-0" />
-              <span className="text-xs font-mono font-medium text-foreground/80">Response &lt; 4 Hours</span>
+              <span className="text-xs font-mono font-medium text-foreground/80">{t.cta.g1}</span>
             </div>
             <div className="flex items-center gap-2.5 justify-start sm:justify-center">
               <IconRocket size={18} className="text-primary shrink-0" />
-              <span className="text-xs font-mono font-medium text-foreground/80">3–5 Week Launch</span>
+              <span className="text-xs font-mono font-medium text-foreground/80">{t.cta.g2}</span>
             </div>
             <div className="flex items-center gap-2.5 justify-start sm:justify-center">
               <IconCode size={18} className="text-primary shrink-0" />
-              <span className="text-xs font-mono font-medium text-foreground/80">100% Code Ownership</span>
+              <span className="text-xs font-mono font-medium text-foreground/80">{t.cta.g3}</span>
             </div>
             <div className="flex items-center gap-2.5 justify-start sm:justify-center">
               <IconShieldCheck size={18} className="text-primary shrink-0" />
-              <span className="text-xs font-mono font-medium text-foreground/80">NDA Upon Request</span>
+              <span className="text-xs font-mono font-medium text-foreground/80">{t.cta.g4}</span>
             </div>
           </div>
 

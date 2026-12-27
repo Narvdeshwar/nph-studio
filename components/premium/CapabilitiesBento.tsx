@@ -2,23 +2,25 @@
 import { motion } from 'framer-motion';
 import { IconCpu, IconShieldCheck, IconUsers, IconRocket } from '@tabler/icons-react';
 import { GlareCard } from '@/components/premium/GlareCard';
+import { useLanguage } from '@/lib/i18n';
 
 export function CapabilitiesBento() {
+  const { t, lang } = useLanguage();
   return (
     <section className="py-28 sm:py-32 relative z-10 border-t border-border">
       <div className="max-w-[1400px] mx-auto px-6 sm:px-12 lg:px-20">
 
         <div className="mb-16">
           <h2 className="text-xs sm:text-sm font-bold uppercase tracking-widest text-primary mb-4">
-            The Agency Advantage
+            {t.bento.eyebrow}
           </h2>
-          <p className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tighter text-foreground leading-[0.95]">
-            Engineered For Speed, Scale <br className="hidden sm:inline" />
-            <span className="text-primary">& Zero Technical Debt.</span>
+          <p className={`text-3xl sm:text-5xl lg:text-6xl font-black uppercase text-foreground ${lang === 'hi' ? 'leading-[1.24] tracking-normal' : 'leading-[0.95] tracking-tighter'}`}>
+            {t.bento.heading1} <br className="hidden sm:inline" />
+            <span className="text-primary">{t.bento.heading2}</span>
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[300px]">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[minmax(300px,auto)]">
 
           {/* Bento Box 1: Senior & Founder-Led (Spans 2 cols) */}
           <GlareCard className="md:col-span-2">
@@ -32,23 +34,23 @@ export function CapabilitiesBento() {
               <div>
                 <IconUsers className="text-primary mb-5" size={32} />
                 <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tighter mb-3">
-                  Senior & Founder-Led Execution
+                  {t.bento.card1Title}
                 </h3>
                 <p className="text-muted text-base sm:text-lg max-w-xl leading-relaxed">
-                  Direct collaboration with technical directors who architect and write your code. Zero junior handoffs, no account-manager telephone games, and direct access on a dedicated Slack or WhatsApp channel.
+                  {t.bento.card1Desc}
                 </p>
               </div>
 
               {/* Decorative Pill Badges */}
               <div className="flex flex-wrap gap-2 pt-4">
                 <span className="text-xs font-mono font-medium bg-background/80 border border-border px-3 py-1 rounded-full text-foreground/80">
-                  Direct Architect Access
+                  {t.bento.card1Badges[0]}
                 </span>
                 <span className="text-xs font-mono font-medium bg-background/80 border border-border px-3 py-1 rounded-full text-foreground/80">
-                  Daily Async Updates
+                  {t.bento.card1Badges[1]}
                 </span>
                 <span className="text-xs font-mono font-medium bg-primary/10 border border-primary/20 px-3 py-1 rounded-full text-primary font-semibold">
-                  Zero Outsourcing
+                  {t.bento.card1Badges[2]}
                 </span>
               </div>
             </motion.div>
@@ -67,15 +69,15 @@ export function CapabilitiesBento() {
               <div>
                 <IconRocket className="text-secondary mb-5" size={32} />
                 <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tighter mb-3">
-                  Launch in 3–5 Weeks
+                  {t.bento.card2Title}
                 </h3>
                 <p className="text-muted text-sm sm:text-base leading-relaxed">
-                  Structured 2-week sprint cycles with live staging deployments every 7 days. You test running production software from week one.
+                  {t.bento.card2Desc}
                 </p>
               </div>
               <div className="pt-4">
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-secondary bg-secondary/10 px-3 py-1.5 rounded-full">
-                  ⚡ Weekly Staging Demos
+                  {t.bento.card2Badge}
                 </span>
               </div>
             </motion.div>
@@ -94,15 +96,15 @@ export function CapabilitiesBento() {
               <div>
                 <IconShieldCheck className="text-background opacity-60 mb-5" size={32} />
                 <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tighter mb-3 text-background">
-                  100% IP & Code Ownership
+                  {t.bento.card3Title}
                 </h3>
                 <p className="text-background/70 text-sm sm:text-base leading-relaxed">
-                  You own every line of code, database schema, and asset from day one. Clean GitHub repositories, complete documentation, zero platform lock-in.
+                  {t.bento.card3Desc}
                 </p>
               </div>
               <div className="pt-4">
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-background/90 bg-white/10 px-3 py-1.5 rounded-full border border-white/20">
-                  🔒 Clean GitHub Transfer
+                  {t.bento.card3Badge}
                 </span>
               </div>
             </motion.div>
@@ -121,10 +123,10 @@ export function CapabilitiesBento() {
               <div>
                 <IconCpu className="text-purple-400 mb-5" size={32} />
                 <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tighter text-white mb-3">
-                  Applied AI & Enterprise RAG Pipelines
+                  {t.bento.card4Title}
                 </h3>
                 <p className="text-zinc-400 text-base sm:text-lg max-w-xl leading-relaxed">
-                  We don&apos;t just wrap basic API prompts. We engineer custom vector retrieval pipelines (pgvector, Pinecone), semantic search, and autonomous agents grounded in your private enterprise data.
+                  {t.bento.card4Desc}
                 </p>
               </div>
 
@@ -141,13 +143,13 @@ export function CapabilitiesBento() {
 
               <div className="flex flex-wrap gap-2 pt-4 relative z-10">
                 <span className="text-xs font-mono font-medium bg-zinc-900 border border-zinc-800 px-3 py-1 rounded-full text-zinc-300">
-                  Vector Retrieval
+                  {t.bento.card4Badges[0]}
                 </span>
                 <span className="text-xs font-mono font-medium bg-zinc-900 border border-zinc-800 px-3 py-1 rounded-full text-zinc-300">
-                  Private Data Grounding
+                  {t.bento.card4Badges[1]}
                 </span>
                 <span className="text-xs font-mono font-medium bg-purple-900/30 border border-purple-700/50 px-3 py-1 rounded-full text-purple-300">
-                  Sub-Second Streaming
+                  {t.bento.card4Badges[2]}
                 </span>
               </div>
             </motion.div>

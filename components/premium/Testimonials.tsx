@@ -1,35 +1,18 @@
 'use client';
 import { motion } from 'framer-motion';
-
-const testimonials = [
-  {
-    quote: "NPH Studio took our product from concept wireframes to a live, revenue-generating MVP in 4 weeks. Their technical rigor with Next.js and Supabase allowed us to onboard our first 500 paid users without a single infrastructure hiccup.",
-    name: "Sachin Sharma",
-    role: "Founder & Lead Educator",
-    company: "SSS Online Academy"
-  },
-  {
-    quote: "We needed our emergency patient services and hospital department directory digitized fast. NPH Studio delivered an ultra-responsive, accessible platform with sub-second page loads that streamlined our patient communication.",
-    name: "Dr. R. K. Singh",
-    role: "Director of Operations",
-    company: "Care Well Hospital"
-  },
-  {
-    quote: "Their RAG and automated AI pipeline processing saved our editorial desk over 20 hours a week. NPH Studio operates as a true technical partner, not just a dev shop.",
-    name: "Devendra Verma",
-    role: "Head of Product",
-    company: "AIBulletin Media"
-  }
-];
+import { useLanguage } from '@/lib/i18n';
 
 export function Testimonials() {
+  const { t, lang } = useLanguage();
+  const testimonials = t.testimonials.items;
+
   return (
     <section className="py-32 relative z-10 bg-background border-t border-border">
       <div className="max-w-[1400px] mx-auto px-8 sm:px-20">
         <div className="mb-16">
-          <h2 className="text-sm font-bold uppercase tracking-widest text-primary mb-4">Client Feedback</h2>
-          <p className="text-4xl sm:text-5xl font-black uppercase tracking-tighter text-foreground leading-[0.9]">
-            Don&apos;t Just Take <br /> Our Word For It.
+          <h2 className="text-sm font-bold uppercase tracking-widest text-primary mb-4">{t.testimonials.eyebrow}</h2>
+          <p className={`text-4xl sm:text-5xl font-black uppercase text-foreground ${lang === 'hi' ? 'leading-[1.22] tracking-normal' : 'leading-[0.9] tracking-tighter'}`}>
+            {t.testimonials.heading1} <br /> {t.testimonials.heading2}
           </p>
         </div>
 

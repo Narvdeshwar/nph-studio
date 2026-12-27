@@ -15,8 +15,10 @@ import { Footer } from '@/components/premium/Footer';
 import { CapabilitiesBento } from '@/components/premium/CapabilitiesBento';
 import { TechStack } from '@/components/premium/TechStack';
 import { AgencyCTA } from '@/components/premium/AgencyCTA';
+import { useLanguage } from '@/lib/i18n';
 
 export default function Home() {
+  const { t, lang } = useLanguage();
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -62,7 +64,7 @@ export default function Home() {
               <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
             </span>
             <span className="text-foreground/90 text-xs sm:text-sm font-semibold tracking-wide">
-              Web Apps • SaaS MVPs • Applied AI &amp; RAG
+              {t.hero.badge}
             </span>
           </motion.div>
 
@@ -71,11 +73,13 @@ export default function Home() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black leading-[0.93] tracking-tighter uppercase max-w-5xl"
+            className={`text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black uppercase max-w-5xl ${
+              lang === 'hi' ? 'leading-[1.22] tracking-normal' : 'leading-[0.93] tracking-tighter'
+            }`}
           >
-            <span>We Engineer</span><br />
-            <span className="text-primary">High-Performance</span><br />
-            <span>Web Apps &amp; AI.</span>
+            <span>{t.hero.titleLine1}</span><br />
+            <span className="text-primary">{t.hero.titleLine2}</span><br />
+            <span>{t.hero.titleLine3}</span>
           </motion.h1>
 
           {/* Concise 1-Sentence Subline - Low Cognitive Load, High Authority */}
@@ -85,7 +89,7 @@ export default function Home() {
             transition={{ delay: 0.25, duration: 0.6 }}
             className="text-base sm:text-lg md:text-xl text-muted font-medium max-w-2xl leading-relaxed mt-4 sm:mt-6"
           >
-            A founder-led digital engineering studio designing and building production-ready software in weeks, not quarters.
+            {t.hero.subtitle}
           </motion.p>
 
           {/* Action Triggers */}
@@ -99,19 +103,19 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => window.dispatchEvent(new CustomEvent('open-inquiry-modal'))}
-                aria-label="Start Your Project →"
+                aria-label={t.hero.ctaPrimary}
                 className="bg-primary hover:bg-[#E04D2D] text-white px-8 py-4 rounded-full font-bold uppercase tracking-widest text-xs sm:text-sm hover:scale-105 active:scale-95 transition-all shadow-[0_0_35px_rgba(255,90,54,0.35)] w-full sm:w-auto text-center cursor-pointer"
               >
-                Start Your Project →
+                {t.hero.ctaPrimary}
               </button>
             </Magnetic>
             <Magnetic>
               <Link
                 href="/work"
-                aria-label="Explore Client Work - NPH Studio Projects"
+                aria-label={t.hero.ctaSecondary}
                 className="bg-surface border border-border px-8 py-4 rounded-full font-bold uppercase tracking-widest text-xs sm:text-sm hover:bg-white/5 active:scale-95 transition-all text-foreground/80 hover:text-foreground w-full sm:w-auto text-center block"
               >
-                Explore Client Work
+                {t.hero.ctaSecondary}
               </Link>
             </Magnetic>
           </motion.div>
@@ -125,15 +129,15 @@ export default function Home() {
           >
             <span className="inline-flex items-center gap-1.5 bg-surface/80 border border-border px-3.5 py-1.5 rounded-full backdrop-blur-sm">
               <IconRocket size={14} className="text-primary" />
-              <span>3–5 Week Sprints</span>
+              <span>{t.hero.pill1}</span>
             </span>
             <span className="inline-flex items-center gap-1.5 bg-surface/80 border border-border px-3.5 py-1.5 rounded-full backdrop-blur-sm">
               <IconCode size={14} className="text-secondary" />
-              <span>100% Code &amp; IP Ownership</span>
+              <span>{t.hero.pill2}</span>
             </span>
             <span className="inline-flex items-center gap-1.5 bg-surface/80 border border-border px-3.5 py-1.5 rounded-full backdrop-blur-sm">
               <IconBrain size={14} className="text-emerald-600" />
-              <span>Senior Founder-Led</span>
+              <span>{t.hero.pill3}</span>
             </span>
           </motion.div>
 

@@ -5,20 +5,22 @@ import { usePathname } from 'next/navigation';
 import { TransitionLink } from '@/components/premium/TransitionLink';
 import { Logo } from '@/components/premium/Logo';
 import { Magnetic } from '@/components/premium/Magnetic';
-
-const menuLinks = [
-  { name: 'Work', href: '/work' },
-  { name: 'Services', href: '/services' },
-  { name: 'Process', href: '/process' },
-  { name: 'Team', href: '/team' }
-];
+import { useLanguage } from '@/lib/i18n';
 
 export function Navbar() {
+  const { lang, setLang, t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [footerVisible, setFooterVisible] = useState(false);
   const [menuTheme, setMenuTheme] = useState<'dark' | 'light'>('dark');
   const pathname = usePathname();
+
+  const menuLinks = [
+    { name: t.nav.work, href: '/work' },
+    { name: t.nav.services, href: '/services' },
+    { name: t.nav.process, href: '/process' },
+    { name: t.nav.team, href: '/team' },
+  ];
 
   const handleMenuClick = () => {
     if (!isOpen) {
@@ -132,17 +134,41 @@ export function Navbar() {
             })}
           </div>
 
-          {/* CTA & Mobile Toggle - Right */}
-          <div className="flex items-center gap-3 sm:gap-4 z-[60]">
+          {/* CTA, Language Switcher & Mobile Toggle - Right */}
+          <div className="flex items-center gap-2.5 sm:gap-3 z-[60]">
+            {/* EN / हिं Language Toggle Pill */}
+            <div className="flex items-center p-1 rounded-full bg-background/70 border border-border backdrop-blur-md text-[10px] sm:text-xs font-bold">
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                aria-label="Switch language to English"
+                className={`px-2.5 py-1 rounded-full transition-all cursor-pointer ${
+                  lang === 'en' ? 'bg-foreground text-background shadow-sm' : 'text-foreground/60 hover:text-foreground'
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang('hi')}
+                aria-label="Switch language to Hindi"
+                className={`px-2.5 py-1 rounded-full transition-all cursor-pointer ${
+                  lang === 'hi' ? 'bg-primary text-white shadow-sm' : 'text-foreground/60 hover:text-foreground'
+                }`}
+              >
+                हिं
+              </button>
+            </div>
+
             <div className="hidden md:block">
               <Magnetic>
                 <button
                   type="button"
                   onClick={() => window.dispatchEvent(new CustomEvent('open-inquiry-modal'))}
                   aria-label="Let's talk - open project estimate form"
-                  className="bg-primary text-white font-bold text-[10px] sm:text-xs uppercase tracking-widest rounded-full px-8 py-3.5 hover:scale-105 hover:bg-foreground transition-all duration-300 shadow-lg shadow-primary/20"
+                  className="bg-primary text-white font-bold text-[10px] sm:text-xs uppercase tracking-widest rounded-full px-7 py-3.5 hover:scale-105 hover:bg-foreground transition-all duration-300 shadow-lg shadow-primary/20 cursor-pointer"
                 >
-                  Let&apos;s Talk
+                  {t.nav.letsTalk}
                 </button>
               </Magnetic>
             </div>
@@ -185,8 +211,8 @@ export function Navbar() {
           >
             <div className="w-full max-w-7xl px-6 py-24 min-h-screen flex flex-col justify-between items-start gap-12">
               <div className="flex flex-col gap-6 w-full">
-                <span className={`uppercase tracking-widest text-xs font-bold mb-4 ${menuTheme === 'dark' ? 'text-zinc-500' : 'text-zinc-400'}`}>Navigation</span>
-                {[{ name: 'Home', href: '/' }, ...menuLinks, { name: 'Contact', href: '/contact' }].map((link, i) => {
+                <span className={`uppercase tracking-widest text-xs font-bold mb-4 ${menuTheme === 'dark' ? 'text-zinc-500' : 'text-zinc-400'}`}>{t.nav.navigation}</span>
+                {[{ name: t.nav.home, href: '/' }, ...menuLinks, { name: t.nav.contact, href: '/contact' }].map((link, i) => {
                   const isActive = pathname === link.href || (link.href !== '/' && pathname?.startsWith(link.href));
 
                   return (
@@ -221,7 +247,7 @@ export function Navbar() {
                     onClick={() => { setIsOpen(false); window.dispatchEvent(new CustomEvent('open-inquiry-modal')); }}
                     className="bg-foreground text-background px-8 py-4 rounded-full font-bold uppercase tracking-widest text-xs w-full text-center"
                   >
-                    Start a Project
+                    {t.nav.startProject}
                   </button>
                 </motion.div>
               </div>

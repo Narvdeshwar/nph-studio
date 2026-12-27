@@ -4,8 +4,10 @@ import { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { IconBrandWhatsapp, IconX, IconSend } from '@tabler/icons-react';
+import { useLanguage } from '@/lib/i18n';
 
 export function WhatsAppWidget() {
+  const { t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
   const pathname = usePathname();
@@ -40,8 +42,8 @@ export function WhatsAppWidget() {
           >
             <div className="bg-[#15803D] p-6 text-white flex justify-between items-start">
               <div>
-                <h3 id="whatsapp-chat-title" className="font-bold text-lg leading-tight mb-1">Chat with NPH Studio</h3>
-                <p className="text-sm opacity-90">We typically reply in a few minutes.</p>
+                <h3 id="whatsapp-chat-title" className="font-bold text-lg leading-tight mb-1">{t.whatsapp.title}</h3>
+                <p className="text-sm opacity-90">{t.whatsapp.subtitle}</p>
               </div>
               <button 
                 type="button"
@@ -55,13 +57,13 @@ export function WhatsAppWidget() {
             
             <form onSubmit={handleWhatsAppSubmit} className="p-6 bg-background flex flex-col gap-4">
               <div className="flex flex-col gap-2">
-                <label htmlFor="whatsapp-query-input" className="text-xs font-bold uppercase tracking-widest text-muted">Your Query</label>
+                <label htmlFor="whatsapp-query-input" className="text-xs font-bold uppercase tracking-widest text-muted">{t.whatsapp.label}</label>
                 <textarea
                   id="whatsapp-query-input"
                   required
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Hi, I'm looking to build a..."
+                  placeholder={t.whatsapp.placeholder}
                   rows={3}
                   className="w-full bg-surface border border-border rounded-xl px-4 py-3 text-sm text-foreground focus:outline-none focus:border-[#15803D] transition-colors resize-none"
                 />
@@ -70,7 +72,7 @@ export function WhatsAppWidget() {
                 type="submit"
                 className="w-full py-3 rounded-full bg-[#15803D] text-white text-sm font-bold uppercase tracking-wider hover:bg-[#166534] transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-md"
               >
-                Send Message
+                {t.whatsapp.send}
                 <IconSend size={16} />
               </button>
             </form>

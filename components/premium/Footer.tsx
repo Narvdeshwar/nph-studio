@@ -5,9 +5,12 @@ import Link from 'next/link';
 import { Magnetic } from '@/components/premium/Magnetic';
 import { TextMask } from '@/components/premium/TextMask';
 import { IconBrandWhatsapp } from '@tabler/icons-react';
+import { useLanguage } from '@/lib/i18n';
 
 export function Footer() {
+  const { t, lang } = useLanguage();
   const containerRef = useRef<HTMLDivElement>(null);
+  const fireCanvasRef = useRef<HTMLCanvasElement>(null);
   const [timeStr, setTimeStr] = useState<string>('');
 
   // Mouse tracking for typography
@@ -17,8 +20,8 @@ export function Footer() {
   const springX = useSpring(mouseX, { stiffness: 100, damping: 30 });
   const springY = useSpring(mouseY, { stiffness: 100, damping: 30 });
 
-  const textX = useTransform(springX, [-1, 1], ['48%', '52%']);
-  const textY = useTransform(springY, [-1, 1], [90, 110]);
+  const trailX = useTransform(springX, [-1, 1], [-10, 10]);
+  const trailY = useTransform(springY, [-1, 1], [-6, 6]);
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -42,6 +45,133 @@ export function Footer() {
     return () => clearInterval(interval);
   }, []);
 
+  useEffect(() => {
+    const canvas = fireCanvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let animId = 0;
+    let width = 0;
+    let height = 0;
+
+    interface Ember {
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      radius: number;
+      alpha: number;
+      hue: number;
+      life: number;
+      maxLife: number;
+    }
+
+    const embers: Ember[] = [];
+    const EMBER_COUNT = 55;
+
+    const resetEmber = (e: Ember, spawnAtBottom: boolean) => {
+      e.x = Math.random() * width;
+      e.y = spawnAtBottom ? height + Math.random() * 20 : Math.random() * height;
+      e.vx = (Math.random() - 0.5) * 0.7;
+      e.vy = -(0.8 + Math.random() * 1.9);
+      e.radius = 1.2 + Math.random() * 2.8;
+      e.alpha = 0.4 + Math.random() * 0.6;
+      e.hue = 14 + Math.random() * 34; // deep burning red-orange to gold
+      e.life = 0;
+      e.maxLife = 70 + Math.random() * 90;
+    };
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = Math.max(rect.width, 300);
+      height = Math.max(rect.height, 140);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (embers.length === 0) {
+        for (let i = 0; i < EMBER_COUNT; i++) {
+          const e: Ember = { x: 0, y: 0, vx: 0, vy: 0, radius: 2, alpha: 1, hue: 25, life: 0, maxLife: 100 };
+          resetEmber(e, false);
+          embers.push(e);
+        }
+      }
+    };
+
+    resize();
+    window.addEventListener('resize', resize);
+
+    let tick = 0;
+    const render = () => {
+      tick += 0.035;
+      ctx.clearRect(0, 0, width, height);
+
+      // Base dark heat bed along bottom
+      ctx.globalCompositeOperation = 'lighter';
+      const plumeCount = 9;
+      for (let i = 0; i < plumeCount; i++) {
+        const norm = (i + 0.5) / plumeCount;
+        const cx = norm * width + Math.sin(tick * 1.3 + i * 1.7) * 28;
+        const cy = height * (0.88 + Math.sin(tick * 1.9 + i) * 0.08);
+        const rx = width * 0.16;
+        const ry = height * (0.68 + Math.cos(tick * 1.5 + i * 2.1) * 0.16);
+
+        const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, Math.max(rx, ry));
+        grad.addColorStop(0, 'rgba(255, 200, 55, 0.34)');
+        grad.addColorStop(0.35, 'rgba(255, 90, 15, 0.24)');
+        grad.addColorStop(0.7, 'rgba(210, 35, 0, 0.10)');
+        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(1, ry / rx);
+        ctx.beginPath();
+        ctx.arc(0, 0, rx, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Rising animated embers & sparks
+      for (let i = 0; i < embers.length; i++) {
+        const e = embers[i];
+        e.life += 1;
+        e.x += e.vx + Math.sin(tick * 2 + i) * 0.35;
+        e.y += e.vy;
+
+        const progress = e.life / e.maxLife;
+        const fade = progress < 0.2 ? progress / 0.2 : Math.max(0, 1 - (progress - 0.2) / 0.8);
+
+        if (e.life >= e.maxLife || e.y < -10) {
+          resetEmber(e, true);
+          continue;
+        }
+
+        const glow = ctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, e.radius * 3.5);
+        glow.addColorStop(0, `hsla(${e.hue + 18}, 100%, 75%, ${e.alpha * fade})`);
+        glow.addColorStop(0.45, `hsla(${e.hue}, 100%, 52%, ${e.alpha * fade * 0.65})`);
+        glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, e.radius * 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = glow;
+        ctx.fill();
+      }
+
+      ctx.globalCompositeOperation = 'source-over';
+      animId = window.requestAnimationFrame(render);
+    };
+
+    animId = window.requestAnimationFrame(render);
+
+    return () => {
+      window.cancelAnimationFrame(animId);
+      window.removeEventListener('resize', resize);
+    };
+  }, []);
+
 
   return (
     <footer
@@ -52,10 +182,10 @@ export function Footer() {
       <div className="flex flex-col md:flex-row justify-between items-start w-full max-w-[1400px] mx-auto gap-8 sm:gap-12 md:gap-16">
 
         <div className="flex-1 w-full">
-          <h2 className="text-4xl sm:text-6xl md:text-7xl font-black leading-[0.88] tracking-tighter uppercase mb-6 sm:mb-8">
-            <TextMask>Let&apos;s Build</TextMask><br />
-            <TextMask delay={0.1}>Something</TextMask><br />
-            <TextMask delay={0.2}>Epic.</TextMask>
+          <h2 key={lang} className={`text-4xl sm:text-6xl md:text-7xl font-black uppercase mb-6 sm:mb-8 ${lang === 'hi' ? 'leading-[1.18] tracking-normal' : 'leading-[0.88] tracking-tighter'}`}>
+            <TextMask>{t.footer.heading1}</TextMask><br />
+            <TextMask delay={0.1}>{t.footer.heading2}</TextMask><br />
+            <TextMask delay={0.2}>{t.footer.heading3}</TextMask>
           </h2>
 
           <Magnetic>
@@ -78,23 +208,29 @@ export function Footer() {
 
         <div className="flex flex-col sm:flex-row gap-8 sm:gap-14 text-xs sm:text-sm uppercase tracking-widest font-medium text-zinc-400 w-full md:w-auto">
           <div className="flex flex-col gap-3 sm:gap-4">
-            <span className="text-white mb-1 text-xs font-bold tracking-widest">Navigation</span>
-            {['Work', 'Services', 'Team', 'Process', 'Lab (R&D)'].map((item) => (
-              <Magnetic key={item}>
-                <Link href={item.startsWith('Lab') ? '/lab' : `/${item.toLowerCase()}`} className="hover:text-primary transition-colors block w-fit text-xs font-semibold">
-                  {item}
+            <span className="text-white mb-1 text-xs font-bold tracking-widest">{t.footer.navTitle}</span>
+            {[
+              { label: t.nav.work, href: '/work' },
+              { label: t.nav.services, href: '/services' },
+              { label: t.nav.team, href: '/team' },
+              { label: t.nav.process, href: '/process' },
+              { label: t.footer.labLabel, href: '/lab' },
+            ].map((item) => (
+              <Magnetic key={item.href}>
+                <Link href={item.href} className="hover:text-primary transition-colors block w-fit text-xs font-semibold">
+                  {item.label}
                 </Link>
               </Magnetic>
             ))}
           </div>
 
           <div className="flex flex-col gap-3 sm:gap-4">
-            <span className="text-white mb-1 text-xs font-bold tracking-widest">Socials & Contact</span>
+            <span className="text-white mb-1 text-xs font-bold tracking-widest">{t.footer.socialTitle}</span>
             {[
-              { name: 'Email Us', url: 'mailto:nphstudioo@gmail.com' },
-              { name: 'Twitter (X)', url: 'https://x.com/Eternal_Dev_IO' },
-              { name: 'LinkedIn', url: 'https://www.linkedin.com/company/nph-studio' },
-              { name: 'GitHub (OS)', url: 'https://github.com/Narvdeshwar/nph-open-source' }
+              { name: t.footer.emailUs, url: 'mailto:nphstudioo@gmail.com' },
+              { name: t.footer.twitter, url: 'https://x.com/Eternal_Dev_IO' },
+              { name: t.footer.linkedin, url: 'https://www.linkedin.com/company/nph-studio' },
+              { name: t.footer.github, url: 'https://github.com/Narvdeshwar/nph-open-source' }
             ].map((social) => (
               <Magnetic key={social.name}>
                 <a
@@ -113,26 +249,76 @@ export function Footer() {
 
       </div>
 
-      {/* Massive Bottom Text Tracking Mouse */}
-      <div className="w-full mt-auto pt-6 sm:pt-8 flex justify-center overflow-hidden" aria-hidden="true">
-        <svg viewBox="0 0 1000 120" className="w-full max-w-[1400px] h-14 sm:h-20 md:h-28 fill-zinc-800/80 pointer-events-none select-none">
-          <motion.text
-            x={textX}
-            y={textY}
-            textAnchor="middle"
-            fontSize="130"
-            fontWeight="900"
-            fontFamily="sans-serif"
-            letterSpacing="-2"
-          >
-            NPH-STUDIO
-          </motion.text>
-        </svg>
+      {/* Animated Burning Flame & Ember Scene */}
+      <div className="w-full max-w-[1400px] mx-auto mt-auto pt-6 sm:pt-8" aria-hidden="true">
+        <div className="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden px-6 sm:px-12 py-8 sm:py-12 flex items-center justify-center bg-[#0A0A0A] border border-zinc-800/80 select-none">
+          {/* Live Burning Fire & Embers Canvas */}
+          <canvas
+            ref={fireCanvasRef}
+            className="absolute inset-0 w-full h-full pointer-events-none"
+          />
+
+          {/* Top subtle dark vignette so text pops cleanly */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(10,10,10,0.65) 0%, rgba(10,10,10,0.15) 55%, rgba(10,10,10,0.4) 100%)',
+            }}
+          />
+
+          <div className="relative z-10 flex items-center justify-center gap-4 sm:gap-7">
+            {/* Layered Golden-Amber Motion Trail Echoes */}
+            {[6, 5, 4, 3, 2, 1].map((step) => {
+              const opacity = 0.06 + (7 - step) * 0.03;
+              const blurPx = step * 1.2;
+              return (
+                <motion.div
+                  key={step}
+                  style={{
+                    x: trailX,
+                    y: trailY,
+                    translateX: `${-step * 6}px`,
+                    translateY: `${-step * 4}px`,
+                    opacity,
+                    filter: `blur(${blurPx}px)`,
+                  }}
+                  className="absolute inset-0 flex items-center justify-center gap-4 sm:gap-7 pointer-events-none"
+                >
+                  <svg
+                    viewBox="0 0 80 80"
+                    className="w-12 h-12 sm:w-20 sm:h-20 md:w-24 md:h-24 shrink-0"
+                    fill="#FF8A00"
+                  >
+                    <path d="M8 22C8 14.268 14.268 8 22 8H24C34.5 8 44 26 52 38V14C52 10.686 54.686 8 58 8H60C67.732 8 74 14.268 74 22V66C74 69.314 71.314 72 68 72H56C50.5 72 45 60 36 46V66C36 69.314 33.314 72 30 72H14C10.686 72 8 69.314 8 66V22Z" />
+                  </svg>
+                  <span className="text-[11vw] sm:text-[7.2vw] lg:text-[5.5rem] font-semibold tracking-tight leading-none text-[#FF8A00] whitespace-nowrap">
+                    nph-studio
+                  </span>
+                </motion.div>
+              );
+            })}
+
+            {/* Crisp White Foreground Mark & Wordmark */}
+            <div className="relative z-10 flex items-center justify-center gap-4 sm:gap-7">
+              <svg
+                viewBox="0 0 80 80"
+                className="w-12 h-12 sm:w-20 sm:h-20 md:w-24 md:h-24 shrink-0 drop-shadow-[0_0_25px_rgba(255,115,0,0.45)]"
+                fill="#FFFFFF"
+              >
+                <path d="M8 22C8 14.268 14.268 8 22 8H24C34.5 8 44 26 52 38V14C52 10.686 54.686 8 58 8H60C67.732 8 74 14.268 74 22V66C74 69.314 71.314 72 68 72H56C50.5 72 45 60 36 46V66C36 69.314 33.314 72 30 72H14C10.686 72 8 69.314 8 66V22Z" />
+              </svg>
+              <span className="text-[11vw] sm:text-[7.2vw] lg:text-[5.5rem] font-semibold tracking-tight leading-none text-white whitespace-nowrap drop-shadow-[0_0_28px_rgba(255,115,0,0.4)]">
+                nph-studio
+              </span>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div className="flex flex-col sm:flex-row justify-between items-center gap-3 text-[10px] sm:text-xs text-zinc-400 font-bold uppercase tracking-widest max-w-[1400px] w-full mx-auto mt-4 sm:mt-6 border-t border-zinc-800/80 pt-4 sm:pt-6 text-center sm:text-left">
         <span>© {new Date().getFullYear()} NPH Studio</span>
-        <span suppressHydrationWarning>{timeStr ? `Local Time: ${timeStr}` : 'New Delhi, India (IST)'}</span>
+        <span suppressHydrationWarning>{timeStr ? `${t.footer.localTime}: ${timeStr}` : 'New Delhi, India (IST)'}</span>
       </div>
 
     </footer>

@@ -17,6 +17,7 @@ import {
 } from '@tabler/icons-react';
 import { Magnetic } from '@/components/premium/Magnetic';
 import { TextMask } from '@/components/premium/TextMask';
+import { useLanguage } from '@/lib/i18n';
 
 export interface ProjectItem {
   id: string;
@@ -438,6 +439,7 @@ function ProjectDigitalMockup({ project }: { project: ProjectItem }) {
 }
 
 export function WorkPreview() {
+  const { t, lang } = useLanguage();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [viewMode, setViewMode] = useState<'cinema' | 'grid'>('cinema');
   const [activeFilter, setActiveFilter] = useState<'all' | 'ai' | 'saas' | 'web'>('all');
@@ -461,11 +463,16 @@ export function WorkPreview() {
     setCurrentIndex((prev) => (prev - 1 + PROJECTS.length) % PROJECTS.length);
   };
 
-  const filteredProjects = activeFilter === 'all'
-    ? PROJECTS
-    : PROJECTS.filter((p) => p.filterCat === activeFilter);
+  const localizedProjects: ProjectItem[] = PROJECTS.map((p) => {
+    const tr = t.workPreview.projects[p.id];
+    return tr ? { ...p, ...tr } : p;
+  });
 
-  const currentProject = PROJECTS[currentIndex];
+  const filteredProjects = activeFilter === 'all'
+    ? localizedProjects
+    : localizedProjects.filter((p) => p.filterCat === activeFilter);
+
+  const currentProject = localizedProjects[currentIndex];
 
   return (
     <section id="work" className="w-full py-16 sm:py-24 bg-background text-foreground relative z-10 overflow-hidden">
@@ -480,10 +487,10 @@ export function WorkPreview() {
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-widest mb-2.5">
               <IconSparkles size={14} />
-              Production Case Studies
+              {t.workPreview.eyebrow}
             </div>
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black leading-[0.9] tracking-tighter uppercase">
-              <TextMask>Selected</TextMask> <TextMask delay={0.1}>Works.</TextMask>
+            <h2 key={lang} className={`text-3xl sm:text-5xl lg:text-6xl font-black uppercase ${lang === 'hi' ? 'leading-[1.22] tracking-normal' : 'leading-[0.9] tracking-tighter'}`}>
+              <TextMask>{t.workPreview.heading1}</TextMask> <TextMask delay={0.1}>{t.workPreview.heading2}</TextMask>
             </h2>
           </div>
 
@@ -499,7 +506,7 @@ export function WorkPreview() {
                 }`}
               >
                 <IconDeviceTv size={14} />
-                <span>Spotlight</span>
+                <span>{t.workPreview.spotlight}</span>
               </button>
               <button
                 onClick={() => setViewMode('grid')}
@@ -510,7 +517,7 @@ export function WorkPreview() {
                 }`}
               >
                 <IconLayoutGrid size={14} />
-                <span>Grid</span>
+                <span>{t.workPreview.grid}</span>
               </button>
             </div>
 
@@ -519,7 +526,7 @@ export function WorkPreview() {
                 href="/work"
                 className="hidden sm:inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-foreground text-background text-xs font-bold uppercase tracking-wider hover:bg-primary hover:text-white transition-all shadow-md"
               >
-                <span>All Projects</span>
+                <span>{t.workPreview.allBtn}</span>
                 <IconArrowUpRight size={14} />
               </Link>
             </Magnetic>
@@ -595,7 +602,13 @@ export function WorkPreview() {
                       exit={{ opacity: 0, y: -12 }}
                       transition={{ duration: 0.35 }}
                     >
-                      <h3 className="text-2xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-white mb-2.5 leading-none">
+                      <h3
+                        className={`text-2xl sm:text-4xl lg:text-5xl font-black uppercase text-white mb-2.5 ${
+                          lang === 'hi'
+                            ? 'leading-[1.22] tracking-normal'
+                            : 'tracking-tight leading-none'
+                        }`}
+                      >
                         {currentProject.name}
                       </h3>
 
@@ -625,7 +638,7 @@ export function WorkPreview() {
 
                       {/* Stack Badges */}
                       <div className="flex flex-wrap items-center gap-1.5 mb-6">
-                        <span className="text-[10px] font-mono text-zinc-400 uppercase pr-1">Stack:</span>
+                        <span className="text-[10px] font-mono text-zinc-400 uppercase pr-1">{t.workPreview.stackLabel}</span>
                         {currentProject.techStack.map((tech) => (
                           <span
                             key={tech}
@@ -646,7 +659,7 @@ export function WorkPreview() {
                             aria-label={`Launch Live Site - ${currentProject.name}`}
                             className="px-6 py-3 rounded-full bg-primary hover:bg-[#E04D2D] text-white font-bold text-xs uppercase tracking-widest transition-all shadow-lg shadow-primary/25 flex items-center gap-2 group cursor-pointer"
                           >
-                            <span>Launch Live Site</span>
+                            <span>{t.workPreview.launchBtn}</span>
                             <IconArrowUpRight size={15} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                           </a>
                         </Magnetic>
@@ -656,7 +669,7 @@ export function WorkPreview() {
                           className="px-5 py-3 rounded-full bg-white/[0.06] border border-white/15 hover:bg-white/10 text-white font-bold text-xs uppercase tracking-widest transition-all flex items-center gap-2"
                         >
                           <IconInfoCircle size={15} />
-                          <span>Case Study Specs</span>
+                          <span>{t.workPreview.specsBtn}</span>
                         </button>
                       </div>
                     </motion.div>
@@ -681,7 +694,7 @@ export function WorkPreview() {
                       <div className="flex items-center gap-1.5">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                         <span className="text-[9px] font-mono text-emerald-400 font-bold uppercase">
-                          Live
+                          {t.workPreview.liveBadge}
                         </span>
                       </div>
                     </div>
@@ -709,7 +722,7 @@ export function WorkPreview() {
             {/* Bottom Interactive Thumbnail Strip & Controls */}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
               <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-1 scrollbar-none">
-                {PROJECTS.map((proj, idx) => (
+                {localizedProjects.map((proj, idx) => (
                   <button
                     key={proj.id}
                     onClick={() => setCurrentIndex(idx)}
@@ -757,10 +770,10 @@ export function WorkPreview() {
             {/* Category Filter Pills */}
             <div className="flex flex-wrap items-center gap-2 pb-1">
               {[
-                { id: 'all', label: 'All Works' },
-                { id: 'ai', label: 'AI & Research' },
-                { id: 'saas', label: 'Full-Stack SaaS' },
-                { id: 'web', label: 'Web & E-Commerce' },
+                { id: 'all', label: t.workPreview.filters.all },
+                { id: 'ai', label: t.workPreview.filters.ai },
+                { id: 'saas', label: t.workPreview.filters.saas },
+                { id: 'web', label: t.workPreview.filters.web },
               ].map((cat) => (
                 <button
                   key={cat.id}
@@ -824,10 +837,10 @@ export function WorkPreview() {
                     <div className="pt-3 border-t border-border flex items-center justify-between">
                       <button
                         onClick={() => setActiveModalProject(proj)}
-                        className="text-xs font-bold text-foreground hover:text-primary transition-colors flex items-center gap-1"
+                        className="text-xs font-bold text-foreground hover:text-primary transition-colors flex items-center gap-1 cursor-pointer"
                       >
                         <IconInfoCircle size={14} />
-                        <span>Specs &amp; Impact</span>
+                        <span>{t.workPreview.specsImpactBtn}</span>
                       </button>
 
                       <a
@@ -908,7 +921,7 @@ export function WorkPreview() {
               <div className="space-y-4 mb-6">
                 <div className="p-4 rounded-2xl bg-background border border-border">
                   <h5 className="text-xs font-bold uppercase tracking-wider text-muted mb-1">
-                    The Challenge:
+                    {t.workPreview.modalChallenge}
                   </h5>
                   <p className="text-sm text-foreground/85 leading-relaxed">
                     {activeModalProject.problem}
@@ -917,7 +930,7 @@ export function WorkPreview() {
 
                 <div className="p-4 rounded-2xl bg-background border border-border">
                   <h5 className="text-xs font-bold uppercase tracking-wider text-primary mb-1">
-                    Our Engineering Solution:
+                    {t.workPreview.modalSolution}
                   </h5>
                   <p className="text-sm text-foreground/90 leading-relaxed font-medium">
                     {activeModalProject.solution}
@@ -928,7 +941,7 @@ export function WorkPreview() {
               {/* Core Features */}
               <div className="mb-6">
                 <h5 className="text-xs font-bold uppercase tracking-widest text-muted mb-3 font-mono">
-                  Engineered Features:
+                  {t.workPreview.modalFeatures}
                 </h5>
                 <div className="space-y-2">
                   {activeModalProject.features.map((feat, i) => (
@@ -943,7 +956,7 @@ export function WorkPreview() {
               {/* Real Outcomes */}
               <div className="mb-8">
                 <h5 className="text-xs font-bold uppercase tracking-widest text-muted mb-3 font-mono">
-                  Key Outcomes:
+                  {t.workPreview.modalOutcomes}
                 </h5>
                 <div className="space-y-2">
                   {activeModalProject.results.map((res, i) => (
@@ -974,7 +987,7 @@ export function WorkPreview() {
                   rel="noopener noreferrer"
                   className="px-6 py-3 rounded-full bg-primary hover:bg-[#E04D2D] text-white font-bold text-xs uppercase tracking-widest transition-all flex items-center gap-1.5 shrink-0 shadow-lg"
                 >
-                  <span>Launch Live</span>
+                  <span>{t.workPreview.modalLaunchLive}</span>
                   <IconArrowUpRight size={14} />
                 </a>
               </div>

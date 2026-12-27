@@ -12,7 +12,7 @@ export function TextMask({ children, delay = 0 }: TextMaskProps) {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   const slideUp = {
-    initial: { y: "100%" },
+    initial: { y: "120%" },
     enter: { 
       y: "0%", 
       transition: { duration: 0.8, ease: [0.33, 1, 0.68, 1] as [number, number, number, number], delay } 
@@ -20,7 +20,7 @@ export function TextMask({ children, delay = 0 }: TextMaskProps) {
   };
 
   return (
-    <div ref={ref} className="overflow-hidden inline-block relative">
+    <div ref={ref} className="overflow-hidden inline-block relative pt-[0.22em] pb-[0.14em] -mt-[0.22em] -mb-[0.14em] align-bottom">
       <motion.div
         variants={slideUp}
         initial="initial"
