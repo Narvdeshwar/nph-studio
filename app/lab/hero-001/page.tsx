@@ -1936,7 +1936,7 @@ export function ImmersiveHeroSphere() {
                 <IconArrowRight size={16} />
               </Link>
               <a
-                href="https://wa.me/918787205784?text=Hi%20NPH%20Studio!%20I%20saw%20your%20Lab%20Hero%20experiment%20and%20want%20to%20build%20a%20project."
+                href="https://wa.me/919670301838?text=Hi%20NPH%20Studio!%20I%20saw%20your%20Lab%20Hero%20experiment%20and%20want%20to%20build%20a%20project."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-7 py-4 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold text-xs uppercase tracking-widest hover:bg-emerald-500/30 transition-all flex items-center gap-2"

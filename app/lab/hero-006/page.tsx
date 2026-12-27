@@ -1083,7 +1083,7 @@ export default function ChronosSpatialPage() {
             </Magnetic>
             <Magnetic>
               <a
-                href="https://wa.me/918787205784?text=Hi%20NPH%20Studio!%20I%20saw%20Chronos-06%20and%20want%20to%20build%20an%20interactive%203D%20product%20experience."
+                href="https://wa.me/919670301838?text=Hi%20NPH%20Studio!%20I%20saw%20Chronos-06%20and%20want%20to%20build%20an%20interactive%203D%20product%20experience."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-7 py-4 rounded-full bg-white/5 border border-white/20 text-white font-bold text-xs uppercase tracking-widest hover:bg-white/10 transition-all"

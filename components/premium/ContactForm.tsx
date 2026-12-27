@@ -18,7 +18,7 @@ export function ContactForm() {
     budget: 'Less than ₹1,00,000',
     details: ''
   });
-  
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [showSuccess, setShowSuccess] = useState(false);
@@ -27,9 +27,9 @@ export function ContactForm() {
     e.preventDefault();
     setIsSubmitting(true);
     setSubmitError('');
-    
+
     const result = await submitLead(formData);
-    
+
     if (!result.success) {
       setSubmitError(result.error || 'An error occurred.');
       setIsSubmitting(false);
@@ -78,7 +78,7 @@ export function ContactForm() {
                 </div>
               </a>
 
-              <a href="https://wa.me/918787205784" target="_blank" rel="noopener noreferrer" className="group flex items-center gap-6 p-6 rounded-2xl bg-surface border border-border hover:border-green-500 transition-all">
+              <a href="https://wa.me/919670301838" target="_blank" rel="noopener noreferrer" className="group flex items-center gap-6 p-6 rounded-2xl bg-surface border border-border hover:border-green-500 transition-all">
                 <div className="w-14 h-14 rounded-full bg-green-500/10 text-green-600 flex items-center justify-center group-hover:bg-green-500 group-hover:text-white transition-colors">
                   <IconBrandWhatsapp size={24} />
                 </div>
@@ -177,7 +177,7 @@ export function ContactForm() {
 
       </div>
 
-      <SuccessModal 
+      <SuccessModal
         isOpen={showSuccess}
         title={t.contactPage.successTitle}
         message={t.contactPage.successMessage}

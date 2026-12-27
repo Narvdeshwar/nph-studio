@@ -20,14 +20,14 @@ export function WhatsAppWidget() {
     e.preventDefault();
     if (!query.trim()) return;
     const message = `Hello NPH Studio!%0A%0A${query}`;
-    window.open(`https://wa.me/918787205784?text=${message}`, '_blank');
+    window.open(`https://wa.me/919670301838?text=${message}`, '_blank');
     setQuery('');
     setIsOpen(false);
   };
 
   return (
     <div className="fixed bottom-8 right-8 z-[100] flex flex-col items-end">
-      
+
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -45,16 +45,16 @@ export function WhatsAppWidget() {
                 <h3 id="whatsapp-chat-title" className="font-bold text-lg leading-tight mb-1">{t.whatsapp.title}</h3>
                 <p className="text-sm opacity-90">{t.whatsapp.subtitle}</p>
               </div>
-              <button 
+              <button
                 type="button"
-                onClick={() => setIsOpen(false)} 
+                onClick={() => setIsOpen(false)}
                 aria-label="Close chat window"
                 className="opacity-70 hover:opacity-100 transition-opacity"
               >
                 <IconX size={20} />
               </button>
             </div>
-            
+
             <form onSubmit={handleWhatsAppSubmit} className="p-6 bg-background flex flex-col gap-4">
               <div className="flex flex-col gap-2">
                 <label htmlFor="whatsapp-query-input" className="text-xs font-bold uppercase tracking-widest text-muted">{t.whatsapp.label}</label>
@@ -68,7 +68,7 @@ export function WhatsAppWidget() {
                   className="w-full bg-surface border border-border rounded-xl px-4 py-3 text-sm text-foreground focus:outline-none focus:border-[#15803D] transition-colors resize-none"
                 />
               </div>
-              <button 
+              <button
                 type="submit"
                 className="w-full py-3 rounded-full bg-[#15803D] text-white text-sm font-bold uppercase tracking-wider hover:bg-[#166534] transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-md"
               >

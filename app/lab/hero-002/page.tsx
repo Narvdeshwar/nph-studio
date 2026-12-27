@@ -1177,7 +1177,7 @@ export default function NeuroSpatialPage() {
             </Magnetic>
             <Magnetic>
               <a
-                href="https://wa.me/918787205784?text=Hi%20NPH%20Studio!%20I%20saw%20Hero-002%20(3D%20Synapse)%20and%20want%20to%20build%20an%20AI%20or%203D%20project."
+                href="https://wa.me/919670301838?text=Hi%20NPH%20Studio!%20I%20saw%20Hero-002%20(3D%20Synapse)%20and%20want%20to%20build%20an%20AI%20or%203D%20project."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-7 py-4 rounded-full bg-purple-500/20 border border-purple-500/40 text-purple-200 font-bold text-xs uppercase tracking-widest hover:bg-purple-500/30 transition-all"

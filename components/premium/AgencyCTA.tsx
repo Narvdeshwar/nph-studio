@@ -13,14 +13,14 @@ export function AgencyCTA() {
   return (
     <section className="w-full py-24 sm:py-32 bg-background relative z-10 border-t border-border overflow-hidden">
       {/* Background radial gradient */}
-      <div 
+      <div
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] opacity-[0.08] pointer-events-none rounded-full blur-[120px]"
         style={{ background: 'radial-gradient(circle, var(--primary), var(--secondary))' }}
       />
 
       <div className="max-w-[1200px] mx-auto px-6 sm:px-12 relative z-10">
         <div className="bg-surface border border-border rounded-[36px] p-8 sm:p-16 lg:p-20 text-center relative overflow-hidden shadow-2xl">
-          
+
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -73,7 +73,7 @@ export function AgencyCTA() {
 
             <Magnetic>
               <a
-                href="https://wa.me/918787205784"
+                href="https://wa.me/919670301838"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Chat with NPH Studio on WhatsApp"

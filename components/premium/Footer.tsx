@@ -190,7 +190,7 @@ export function Footer() {
 
           <Magnetic>
             <a
-              href="https://wa.me/918787205784"
+              href="https://wa.me/919670301838"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Chat with NPH Studio on WhatsApp"
