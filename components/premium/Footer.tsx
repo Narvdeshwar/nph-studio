@@ -251,7 +251,7 @@ export function Footer() {
 
       {/* Animated Burning Flame & Ember Scene */}
       <div className="w-full max-w-[1400px] mx-auto mt-auto pt-6 sm:pt-8" aria-hidden="true">
-        <div className="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden px-6 sm:px-12 py-8 sm:py-12 flex items-center justify-center bg-[#0A0A0A] border border-zinc-800/80 select-none">
+        <div className="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden px-6 sm:px-12 py-8 sm:py-12 flex items-center justify-center bg-[#0A0A0A] select-none">
           {/* Live Burning Fire & Embers Canvas */}
           <canvas
             ref={fireCanvasRef}
