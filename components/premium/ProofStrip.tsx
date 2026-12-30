@@ -9,7 +9,7 @@ export function ProofStrip() {
   const { t } = useLanguage();
   const clients = t.proof.clients;
   return (
-    <section className="w-full py-16 sm:py-20 border-b border-t border-border relative z-10 bg-background">
+    <section className="w-full pt-8 sm:pt-10 pb-14 sm:pb-16 border-b border-border relative z-10 bg-background">
       <div className="max-w-[1400px] mx-auto px-6 sm:px-12 lg:px-20 relative">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <motion.p

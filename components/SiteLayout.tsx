@@ -31,7 +31,12 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
   }, []);
 
   // If we are on any admin or standalone tool route, just render the children without the marketing site's global components
-  if (pathname?.startsWith('/admin') || pathname?.startsWith('/pharmacy-compliance')) {
+  if (
+    pathname?.startsWith('/admin') ||
+    pathname?.startsWith('/pharmacy-compliance') ||
+    pathname?.startsWith('/shop') ||
+    pathname?.startsWith('/warehouse')
+  ) {
     return <>{children}</>;
   }
 

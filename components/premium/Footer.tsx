@@ -2,9 +2,18 @@
 import { motion, useTransform, useSpring, useMotionValue } from 'framer-motion';
 import { useRef, useEffect, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Magnetic } from '@/components/premium/Magnetic';
 import { TextMask } from '@/components/premium/TextMask';
-import { IconBrandWhatsapp } from '@tabler/icons-react';
+import {
+  IconBrandWhatsapp,
+  IconBrandX,
+  IconBrandLinkedin,
+  IconBrandGithub,
+  IconMail,
+  IconCalendarEvent,
+  IconArrowUpRight,
+} from '@tabler/icons-react';
 import { useLanguage } from '@/lib/i18n';
 
 export function Footer() {
@@ -206,8 +215,8 @@ export function Footer() {
           </Magnetic>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-8 sm:gap-14 text-xs sm:text-sm uppercase tracking-widest font-medium text-zinc-400 w-full md:w-auto">
-          <div className="flex flex-col gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 sm:flex sm:flex-row gap-8 sm:gap-10 lg:gap-12 text-xs sm:text-sm uppercase tracking-widest font-medium text-zinc-400 w-full md:w-auto">
+          <div className="flex flex-col gap-3 sm:gap-3.5">
             <span className="text-white mb-1 text-xs font-bold tracking-widest">{t.footer.navTitle}</span>
             {[
               { label: t.nav.work, href: '/work' },
@@ -215,6 +224,8 @@ export function Footer() {
               { label: t.nav.team, href: '/team' },
               { label: t.nav.process, href: '/process' },
               { label: t.footer.labLabel, href: '/lab' },
+              { label: t.nav.contact, href: '/contact' },
+              { label: lang === 'hi' ? 'ब्रांड QR' : 'Brand QR', href: '/qr' },
             ].map((item) => (
               <Magnetic key={item.href}>
                 <Link href={item.href} className="hover:text-primary transition-colors block w-fit text-xs font-semibold">
@@ -224,26 +235,68 @@ export function Footer() {
             ))}
           </div>
 
-          <div className="flex flex-col gap-3 sm:gap-4">
-            <span className="text-white mb-1 text-xs font-bold tracking-widest">{t.footer.socialTitle}</span>
+          <div className="flex flex-col gap-3 sm:gap-3.5">
+            <span className="text-white mb-1 text-xs font-bold tracking-widest">
+              {lang === 'hi' ? 'प्रमुख प्रोजेक्ट्स' : 'Featured Works'}
+            </span>
             {[
-              { name: t.footer.emailUs, url: 'mailto:nphstudioo@gmail.com' },
-              { name: t.footer.twitter, url: 'https://x.com/Eternal_Dev_IO' },
-              { name: t.footer.linkedin, url: 'https://www.linkedin.com/company/nph-studio' },
-              { name: t.footer.github, url: 'https://github.com/Narvdeshwar/nph-open-source' }
-            ].map((social) => (
-              <Magnetic key={social.name}>
-                <a
-                  href={social.url}
-                  target={social.url !== '#' ? "_blank" : "_self"}
-                  rel={social.url !== '#' ? "noopener noreferrer" : ""}
-                  aria-label={`Visit our ${social.name}`}
-                  className="hover:text-primary transition-colors block w-fit text-xs font-semibold"
-                >
-                  {social.name}
-                </a>
+              { name: 'JSpark AI', url: 'https://jspark.ai/' },
+              { name: 'JSpark Prime', url: 'https://jsparkprime.com/' },
+              { name: 'AIBulletin', url: 'https://aibulletin.in/' },
+              { name: 'Care Well Health', url: 'https://care-well-hospital-six.vercel.app/' },
+              { name: 'SSS Academy', url: 'https://courses.sachinnssharma.com/' },
+              { name: 'SSSLux 3D', url: 'https://ssslux.vercel.app/' },
+            ].map((proj) => (
+              <Magnetic key={proj.url}>
+                {proj.url.startsWith('http') ? (
+                  <a
+                    href={proj.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-primary transition-colors inline-flex items-center gap-1.5 w-fit text-xs font-semibold"
+                  >
+                    <span>{proj.name}</span>
+                    <IconArrowUpRight size={13} className="shrink-0 opacity-70" />
+                  </a>
+                ) : (
+                  <Link
+                    href={proj.url}
+                    className="hover:text-primary transition-colors inline-flex items-center gap-1.5 w-fit text-xs font-semibold"
+                  >
+                    <span>{proj.name}</span>
+                    <IconArrowUpRight size={13} className="shrink-0 opacity-70" />
+                  </Link>
+                )}
               </Magnetic>
             ))}
+          </div>
+
+          <div className="flex flex-col gap-3 sm:gap-3.5 col-span-2 sm:col-span-1">
+            <span className="text-white mb-1 text-xs font-bold tracking-widest">{t.footer.socialTitle}</span>
+            {[
+              { name: t.footer.emailUs, url: 'mailto:nphstudioo@gmail.com', Icon: IconMail },
+              { name: t.footer.twitter, url: 'https://x.com/Eternal_Dev_IO', Icon: IconBrandX },
+              { name: t.footer.linkedin, url: 'https://www.linkedin.com/company/nph-studio', Icon: IconBrandLinkedin },
+              { name: t.footer.github, url: 'https://github.com/Narvdeshwar/nph-open-source', Icon: IconBrandGithub },
+              { name: lang === 'hi' ? 'कॉल बुक करें' : 'Book a Call', url: 'https://cal.com/nph-studio', Icon: IconCalendarEvent },
+              { name: lang === 'hi' ? 'व्हाट्सएप' : 'WhatsApp', url: 'https://wa.me/919670301838', Icon: IconBrandWhatsapp },
+            ].map((social) => {
+              const Icon = social.Icon;
+              return (
+                <Magnetic key={social.url}>
+                  <a
+                    href={social.url}
+                    target={social.url.startsWith('http') ? "_blank" : "_self"}
+                    rel={social.url.startsWith('http') ? "noopener noreferrer" : ""}
+                    aria-label={`Visit our ${social.name}`}
+                    className="hover:text-primary transition-colors inline-flex items-center gap-2 w-fit text-xs font-semibold"
+                  >
+                    <Icon size={15} className="shrink-0 opacity-80" />
+                    <span>{social.name}</span>
+                  </a>
+                </Magnetic>
+              );
+            })}
           </div>
         </div>
 
@@ -285,13 +338,7 @@ export function Footer() {
                   }}
                   className="absolute inset-0 flex items-center justify-center gap-4 sm:gap-7 pointer-events-none"
                 >
-                  <svg
-                    viewBox="0 0 80 80"
-                    className="w-12 h-12 sm:w-20 sm:h-20 md:w-24 md:h-24 shrink-0"
-                    fill="#FF8A00"
-                  >
-                    <path d="M8 22C8 14.268 14.268 8 22 8H24C34.5 8 44 26 52 38V14C52 10.686 54.686 8 58 8H60C67.732 8 74 14.268 74 22V66C74 69.314 71.314 72 68 72H56C50.5 72 45 60 36 46V66C36 69.314 33.314 72 30 72H14C10.686 72 8 69.314 8 66V22Z" />
-                  </svg>
+                  <div className="w-12 h-12 sm:w-20 sm:h-20 md:w-24 md:h-24 shrink-0 rounded-2xl bg-[#FF8A00]" />
                   <span className="text-[11vw] sm:text-[7.2vw] lg:text-[5.5rem] font-semibold tracking-tight leading-none text-[#FF8A00] whitespace-nowrap">
                     nph-studio
                   </span>
@@ -299,15 +346,17 @@ export function Footer() {
               );
             })}
 
-            {/* Crisp White Foreground Mark & Wordmark */}
+            {/* Crisp Foreground NPH Logo & Wordmark */}
             <div className="relative z-10 flex items-center justify-center gap-4 sm:gap-7">
-              <svg
-                viewBox="0 0 80 80"
-                className="w-12 h-12 sm:w-20 sm:h-20 md:w-24 md:h-24 shrink-0 drop-shadow-[0_0_25px_rgba(255,115,0,0.45)]"
-                fill="#FFFFFF"
-              >
-                <path d="M8 22C8 14.268 14.268 8 22 8H24C34.5 8 44 26 52 38V14C52 10.686 54.686 8 58 8H60C67.732 8 74 14.268 74 22V66C74 69.314 71.314 72 68 72H56C50.5 72 45 60 36 46V66C36 69.314 33.314 72 30 72H14C10.686 72 8 69.314 8 66V22Z" />
-              </svg>
+              <div className="relative w-14 h-14 sm:w-20 sm:h-20 md:w-24 md:h-24 shrink-0 rounded-2xl bg-white p-1.5 sm:p-2 shadow-[0_0_30px_rgba(255,115,0,0.45)] overflow-hidden">
+                <Image
+                  src="/nph-logo.jpg"
+                  alt="NPH Studio Logo"
+                  fill
+                  sizes="(max-width: 640px) 56px, 96px"
+                  className="object-contain p-1"
+                />
+              </div>
               <span className="text-[11vw] sm:text-[7.2vw] lg:text-[5.5rem] font-semibold tracking-tight leading-none text-white whitespace-nowrap drop-shadow-[0_0_28px_rgba(255,115,0,0.4)]">
                 nph-studio
               </span>

@@ -42,4 +42,5 @@ next-env.d.ts
 *.sql
 *.md
 audit.json
-
+scripts/*
+exports/*

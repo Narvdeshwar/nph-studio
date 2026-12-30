@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" fill="#F5F5F4"/>
+  <ellipse cx="300" cy="340" rx="165" ry="14" fill="#E5E5E3"/>
+  <!-- Crossbody strap -->
+  <path d="M138 206 C100 130, 168 82, 238 118" stroke="#27272A" stroke-width="18" stroke-linecap="round"/>
+  <path d="M462 206 C500 130, 432 82, 362 118" stroke="#27272A" stroke-width="18" stroke-linecap="round"/>
+  <!-- Cordura sling body -->
+  <rect x="140" y="156" width="320" height="162" rx="32" fill="#18181B" stroke="#09090B" stroke-width="3"/>
+  <!-- AquaGuard zipper line -->
+  <line x1="164" y1="202" x2="436" y2="202" stroke="#52525B" stroke-width="5" stroke-linecap="round"/>
+  <rect x="282" y="194" width="20" height="16" rx="4" fill="#E11D48"/>
+  <!-- Fidlock magnetic buckle -->
+  <rect x="268" y="250" width="64" height="34" rx="8" fill="#27272A" stroke="#71717A" stroke-width="2"/>
+  <circle cx="300" cy="267" r="6" fill="#E11D48"/>
+</svg>

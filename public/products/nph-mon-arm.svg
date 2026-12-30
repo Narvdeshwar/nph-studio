@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" fill="#F5F5F4"/>
+  <ellipse cx="300" cy="366" rx="140" ry="14" fill="#E5E5E3"/>
+  <!-- Desk clamp -->
+  <rect x="242" y="330" width="116" height="26" rx="6" fill="#27272A"/>
+  <rect x="288" y="280" width="24" height="54" rx="4" fill="#52525B"/>
+  <!-- Lower articulated arm -->
+  <path d="M300 284 L196 206" stroke="#27272A" stroke-width="24" stroke-linecap="round"/>
+  <path d="M300 284 L196 206" stroke="#3F3F46" stroke-width="10" stroke-linecap="round"/>
+  <!-- Pivot joint -->
+  <circle cx="196" cy="206" r="18" fill="#18181B" stroke="#A1A1AA" stroke-width="3"/>
+  <!-- Upper gas-spring arm -->
+  <path d="M196 206 L342 126" stroke="#27272A" stroke-width="22" stroke-linecap="round"/>
+  <path d="M196 206 L342 126" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/>
+  <!-- VESA mount plate -->
+  <circle cx="342" cy="126" r="14" fill="#18181B"/>
+  <rect x="336" y="76" width="84" height="84" rx="10" fill="#18181B" stroke="#52525B" stroke-width="3"/>
+  <circle cx="352" cy="92" r="4" fill="#A1A1AA"/>
+  <circle cx="404" cy="92" r="4" fill="#A1A1AA"/>
+  <circle cx="352" cy="144" r="4" fill="#A1A1AA"/>
+  <circle cx="404" cy="144" r="4" fill="#A1A1AA"/>
+  <circle cx="378" cy="118" r="16" fill="#27272A" stroke="#71717A" stroke-width="2"/>
+</svg>

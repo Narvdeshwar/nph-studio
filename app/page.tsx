@@ -31,7 +31,7 @@ export default function Home() {
     <div ref={containerRef} className="relative bg-background text-foreground w-full min-h-screen font-sans">
 
       {/* Hero Section */}
-      <section className="relative min-h-[calc(100vh-4rem)] flex flex-col justify-center px-6 sm:px-12 md:px-20 pt-24 sm:pt-28 pb-12 sm:pb-16 z-10 overflow-hidden">
+      <section className="relative min-h-screen flex flex-col justify-center px-6 sm:px-12 md:px-20 pt-24 sm:pt-28 pb-12 sm:pb-16 z-10 overflow-hidden">
 
         {/* Subtle Engineering Grid Background */}
         <div className="absolute inset-0 z-[-2] opacity-20 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]" aria-hidden="true" />

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <rect width="600" height="450" fill="#F5F5F4"/>
+  <ellipse cx="300" cy="318" rx="150" ry="14" fill="#E5E5E3"/>
+  <!-- Cap crown -->
+  <path d="M168 256 C168 156, 232 122, 304 122 C376 122, 428 164, 428 256 Z" fill="#334155" stroke="#1E293B" stroke-width="3"/>
+  <!-- Panel seams -->
+  <path d="M304 122 C288 176, 286 218, 286 256" stroke="#1E293B" stroke-width="2"/>
+  <path d="M304 122 C338 176, 352 218, 354 256" stroke="#1E293B" stroke-width="2"/>
+  <!-- Top button -->
+  <circle cx="304" cy="122" r="7" fill="#1E293B"/>
+  <!-- Curved brim -->
+  <path d="M166 254 C122 266, 114 294, 152 302 C202 312, 276 296, 326 260 Z" fill="#1E293B"/>
+  <!-- Brass clasp hint -->
+  <rect x="378" y="238" width="22" height="10" rx="3" fill="#D97706"/>
+  <!-- Embroidered mark -->
+  <rect x="218" y="194" width="32" height="10" rx="4" fill="#CBD5E1"/>
+</svg>
