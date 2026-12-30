@@ -1,5 +1,15 @@
 export type PharmacyType = 'retail' | 'hospital';
 
+export type MedicineCategory =
+  | 'Tablet'
+  | 'Capsule'
+  | 'Syrup'
+  | 'Injection'
+  | 'Ointment'
+  | 'Drops'
+  | 'Inhaler'
+  | 'Other';
+
 export interface Pharmacist {
   id: string;
   name: string;
@@ -14,6 +24,8 @@ export interface MedicineStockItem {
   id: string;
   brandName: string;
   genericName: string;
+  medicineType?: MedicineCategory;
+  imageUrl?: string;
   manufacturer: string;
   packSize: string;
   batchNo?: string;

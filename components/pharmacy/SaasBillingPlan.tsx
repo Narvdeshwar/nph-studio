@@ -42,10 +42,10 @@ export function SaasBillingPlan({ storeCount }: SaasBillingPlanProps) {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="mt-3">
       <div>
         <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-          <CreditCard className="h-5 w-5 text-emerald-600" />
+          <CreditCard className="h-5 w-5 text-[#005EA2]" />
           Subscription &amp; Automated Alerts
         </h2>
         <p className="text-xs text-slate-500 mt-0.5">
@@ -54,20 +54,20 @@ export function SaasBillingPlan({ storeCount }: SaasBillingPlanProps) {
       </div>
 
       {/* Plans */}
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid gap-3 md:grid-cols-2">
         {plans.map((plan) => {
           const isCurrent = selectedPlan === plan.id;
           return (
             <div
               key={plan.id}
-              className={`rounded-2xl border bg-white p-6 transition ${
-                isCurrent ? 'border-emerald-600 ring-1 ring-emerald-600' : 'border-slate-200'
+              className={`rounded-xl border bg-white p-3 transition ${
+                isCurrent ? 'border-[#005EA2] ring-1 ring-[#005EA2]' : 'border-slate-200'
               }`}
             >
               <div className="flex items-center justify-between">
-                <h3 className="text-base font-bold text-slate-900">{plan.name}</h3>
+                <h3 className="text-base font-bold text-[#1B1B1B]">{plan.name}</h3>
                 {isCurrent && (
-                  <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                  <span className="rounded-full bg-[#005EA2] px-2.5 py-0.5 text-[11px] font-semibold text-white">
                     Active Plan
                   </span>
                 )}
@@ -76,10 +76,10 @@ export function SaasBillingPlan({ storeCount }: SaasBillingPlanProps) {
                 <span className="text-3xl font-extrabold text-slate-900">{plan.price}</span>
                 <span className="text-xs text-slate-500">{plan.period}</span>
               </div>
-              <ul className="mt-5 space-y-2.5 text-xs text-slate-700">
+              <ul className="mt-3 space-y-2.5 text-xs text-slate-700">
                 {plan.features.map((f) => (
                   <li key={f} className="flex items-center gap-2">
-                    <Check className="h-4 w-4 shrink-0 text-emerald-600" />
+                    <Check className="h-4 w-4 shrink-0 text-[#00833D]" />
                     <span>{f}</span>
                   </li>
                 ))}
@@ -87,10 +87,10 @@ export function SaasBillingPlan({ storeCount }: SaasBillingPlanProps) {
               <button
                 type="button"
                 onClick={() => setSelectedPlan(plan.id)}
-                className={`mt-6 w-full rounded-xl py-2.5 text-xs font-semibold cursor-pointer transition ${
+                className={`mt-3 w-full rounded-xl py-2.5 text-xs font-semibold cursor-pointer transition ${
                   isCurrent
-                    ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                    : 'bg-emerald-600 text-white hover:bg-emerald-700'
+                    ? 'bg-[#EFF6FB] text-[#005EA2] border border-[#BFD9EE]'
+                    : 'bg-[#005EA2] text-white hover:bg-[#004C84]'
                 }`}
               >
                 {isCurrent ? 'Current Active Plan' : 'Switch to This Plan'}
@@ -101,10 +101,10 @@ export function SaasBillingPlan({ storeCount }: SaasBillingPlanProps) {
       </div>
 
       {/* Automated Weekly Reminder Settings */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4">
+      <div className="rounded-xl border border-slate-200 bg-white p-3 space-y-3">
         <div className="flex items-center gap-2">
-          <Bell className="h-5 w-5 text-emerald-600" />
-          <h3 className="text-sm font-bold text-slate-900">
+          <Bell className="h-5 w-5 text-[#005EA2]" />
+          <h3 className="text-sm font-bold text-[#1B1B1B]">
             7-Day Stock Update Reminders (Prevent Show-Cause Notices)
           </h3>
         </div>
@@ -121,7 +121,7 @@ export function SaasBillingPlan({ storeCount }: SaasBillingPlanProps) {
               type="checkbox"
               checked={whatsappReminders}
               onChange={(e) => setWhatsappReminders(e.target.checked)}
-              className="h-4 w-4 accent-emerald-600"
+              className="h-4 w-4 accent-[#005EA2]"
             />
           </label>
 
@@ -136,13 +136,13 @@ export function SaasBillingPlan({ storeCount }: SaasBillingPlanProps) {
               type="checkbox"
               checked={emailReminders}
               onChange={(e) => setEmailReminders(e.target.checked)}
-              className="h-4 w-4 accent-emerald-600"
+              className="h-4 w-4 accent-[#005EA2]"
             />
           </label>
         </div>
 
         <div className="flex items-center gap-2 text-xs text-slate-500 pt-1">
-          <ShieldCheck className="h-4 w-4 text-emerald-600" />
+          <ShieldCheck className="h-4 w-4 text-[#00833D]" />
           All portals stay live 24×7 with automatic weekly audit logs.
         </div>
       </div>

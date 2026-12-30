@@ -13,8 +13,8 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
-import { MedicineStockItem, PharmacyProfile } from '@/types/pharmacy';
-import { evaluateCompliance, getDaysSinceUpdate } from '@/data/pharmacyDemoData';
+import { MedicineCategory, MedicineStockItem, PharmacyProfile } from '@/types/pharmacy';
+import { evaluateCompliance, getDaysSinceUpdate, inferMedicineCategory } from '@/data/pharmacyDemoData';
 
 interface AdminComplianceDashboardProps {
   profile: PharmacyProfile;
@@ -34,6 +34,8 @@ export function AdminComplianceDashboard({
   const [newMedicine, setNewMedicine] = useState({
     brandName: '',
     genericName: '',
+    medicineType: 'Tablet' as MedicineCategory,
+    imageUrl: '',
     manufacturer: '',
     packSize: '10 Tablets',
     quantity: '25',
@@ -58,6 +60,7 @@ export function AdminComplianceDashboard({
             {
               'Brand Name': 'Monocef 1g Injection',
               'Generic Name': 'Ceftriaxone 1000 mg',
+              'Medicine Type': 'Injection',
               Manufacturer: 'Aristo Pharmaceuticals',
               'Pack Size': '1 Vial',
               Quantity: 120,
@@ -70,6 +73,7 @@ export function AdminComplianceDashboard({
             {
               'Brand Name': 'Dolo 650',
               'Generic Name': 'Paracetamol 650 mg',
+              'Medicine Type': 'Tablet',
               Manufacturer: 'Micro Labs Ltd',
               'Pack Size': '15 Tablets',
               Quantity: 140,
@@ -105,15 +109,27 @@ export function AdminComplianceDashboard({
         const genericName = String(row['Generic Name'] ?? row['genericName'] ?? row['Salt'] ?? 'N/A');
         const manufacturer = String(row['Manufacturer'] ?? row['manufacturer'] ?? row['Company'] ?? 'N/A');
         const packSize = String(row['Pack Size'] ?? row['packSize'] ?? row['Pack'] ?? '1 Unit');
+        const rawType = String(row['Medicine Type'] ?? row['Type'] ?? row['Category'] ?? '').trim();
+        const normalizedType = (
+          ['Tablet', 'Capsule', 'Syrup', 'Injection', 'Ointment', 'Drops', 'Inhaler', 'Other'] as MedicineCategory[]
+        ).find(
+          (t) => t.toLowerCase() === rawType.toLowerCase()
+        );
+        const medicineType = normalizedType ?? inferMedicineCategory({ packSize, brandName });
         const quantity = Number(row['Quantity'] ?? row['Qty'] ?? row['Stock'] ?? 0) || 0;
         const mrp = Number(row['MRP'] ?? row['mrp'] ?? 0) || 0;
         const ptrRaw = row['PTR'] ?? row['ptr'];
         const ptcRaw = row['PTC'] ?? row['ptc'];
 
+        const rawImg = row['Image URL'] ?? row['imageUrl'] ?? row['Image'];
+        const imageUrl = rawImg ? String(rawImg).trim() : undefined;
+
         return {
           id: `imp-${Date.now()}-${idx}`,
           brandName,
           genericName,
+          medicineType,
+          imageUrl,
           manufacturer,
           packSize,
           quantity,
@@ -144,6 +160,8 @@ export function AdminComplianceDashboard({
       id: `manual-${Date.now()}`,
       brandName: newMedicine.brandName.trim(),
       genericName: newMedicine.genericName.trim() || 'Standard Formulation',
+      medicineType: newMedicine.medicineType,
+      imageUrl: newMedicine.imageUrl.trim() || undefined,
       manufacturer: newMedicine.manufacturer.trim() || 'Registered Manufacturer',
       packSize: newMedicine.packSize.trim() || '1 Unit',
       quantity: Number(newMedicine.quantity) || 0,
@@ -161,6 +179,8 @@ export function AdminComplianceDashboard({
     setNewMedicine({
       brandName: '',
       genericName: '',
+      medicineType: 'Tablet',
+      imageUrl: '',
       manufacturer: '',
       packSize: '10 Tablets',
       quantity: '25',
@@ -183,16 +203,16 @@ export function AdminComplianceDashboard({
   };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6">
+    <div className="mx-auto max-w-5xl space-y-3">
       {/* Compliance Health Meter */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2">
               {complianceScore === 100 ? (
-                <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+                <CheckCircle2 className="h-5 w-5 text-[#00833D]" />
               ) : (
-                <ShieldAlert className="h-5 w-5 text-amber-600" />
+                <ShieldAlert className="h-5 w-5 text-[#936F00]" />
               )}
               <h2 className="text-lg font-bold text-slate-900">
                 UP FSDA Inspection Readiness: {complianceScore}%
@@ -207,7 +227,7 @@ export function AdminComplianceDashboard({
             <button
               type="button"
               onClick={handleMarkUpdatedToday}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#005EA2] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#004C84] cursor-pointer"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               Confirm Weekly Stock Today
@@ -222,20 +242,20 @@ export function AdminComplianceDashboard({
           </div>
         </div>
 
-        <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+        <div className="gap-3 grid gap-2.5 sm:grid-cols-2">
           {checks.map((c) => (
             <div
               key={c.id}
               className={`flex items-start gap-2.5 rounded-xl border p-3 text-xs ${
                 c.passed
-                  ? 'border-emerald-200 bg-emerald-50/50 text-emerald-900'
-                  : 'border-amber-300 bg-amber-50 text-amber-950'
+                  ? 'border-[#B7E1C7] bg-[#ECFDF3] text-[#00833D]'
+                  : 'border-[#E6D294] bg-[#FEF9E7] text-[#936F00]'
               }`}
             >
               {c.passed ? (
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#00833D]" />
               ) : (
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#936F00]" />
               )}
               <div>
                 <div className="font-semibold">{c.label}</div>
@@ -248,16 +268,16 @@ export function AdminComplianceDashboard({
 
       {/* Store & Licence Details Form */}
       {(section === 'all' || section === 'profile') && (
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h3 className="text-base font-bold text-slate-900 mb-4">1. Store & Drug Licence Profile</h3>
-        <div className="grid gap-4 sm:grid-cols-2">
+      <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+        <h3 className="text-base font-bold text-slate-900 mt-3">1. Store & Drug Licence Profile</h3>
+        <div className="grid gap-3 sm:grid-cols-2">
           <div>
             <label className="block text-xs font-semibold text-slate-600 mb-1">Pharmacy Name</label>
             <input
               type="text"
               value={profile.pharmacyName}
               onChange={(e) => updateField('pharmacyName', e.target.value)}
-              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-[#1B1B1B] focus:border-[#005EA2] focus:outline-none"
             />
           </div>
           <div>
@@ -266,7 +286,7 @@ export function AdminComplianceDashboard({
               type="text"
               value={profile.licenceHolderName}
               onChange={(e) => updateField('licenceHolderName', e.target.value)}
-              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-[#1B1B1B] focus:border-[#005EA2] focus:outline-none"
             />
           </div>
           <div>
@@ -275,7 +295,7 @@ export function AdminComplianceDashboard({
               type="text"
               value={profile.form20Number}
               onChange={(e) => updateField('form20Number', e.target.value)}
-              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-mono text-slate-900 focus:border-emerald-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-mono text-[#1B1B1B] focus:border-[#005EA2] focus:outline-none"
             />
           </div>
           <div>
@@ -284,7 +304,7 @@ export function AdminComplianceDashboard({
               type="text"
               value={profile.form21Number}
               onChange={(e) => updateField('form21Number', e.target.value)}
-              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-mono text-slate-900 focus:border-emerald-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-mono text-[#1B1B1B] focus:border-[#005EA2] focus:outline-none"
             />
           </div>
           <div className="sm:col-span-2">
@@ -293,7 +313,7 @@ export function AdminComplianceDashboard({
               type="text"
               value={profile.premisesAddress}
               onChange={(e) => updateField('premisesAddress', e.target.value)}
-              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-[#1B1B1B] focus:border-[#005EA2] focus:outline-none"
             />
           </div>
         </div>
@@ -302,11 +322,11 @@ export function AdminComplianceDashboard({
 
       {/* Weekly Stock Excel / CSV Uploader */}
       {(section === 'all' || section === 'stock') && (
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
+      <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm p-3">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <FileSpreadsheet className="h-5 w-5 text-emerald-600" />
+              <FileSpreadsheet className="h-5 w-5 text-[#005EA2]" />
               2. Weekly Medicine Stock Upload (.xlsx / .csv)
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -329,7 +349,7 @@ export function AdminComplianceDashboard({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#005EA2] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#004C84] cursor-pointer"
             >
               <Upload className="h-3.5 w-3.5" />
               Upload Stock File
@@ -345,13 +365,13 @@ export function AdminComplianceDashboard({
         </div>
 
         {uploadStatus && (
-          <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-medium text-emerald-800">
+          <div className="rounded-xl border border-[#B7E1C7] bg-[#ECFDF3] px-3.5 py-2 text-xs font-medium text-[#00833D]">
             {uploadStatus}
           </div>
         )}
 
         {/* Quick Add Single Medicine */}
-        <form onSubmit={handleAddMedicine} className="grid gap-2.5 sm:grid-cols-6 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+        <form onSubmit={handleAddMedicine} className="grid gap-2.5 sm:grid-cols-7 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
           <input
             type="text"
             placeholder="Brand Name *"
@@ -367,11 +387,34 @@ export function AdminComplianceDashboard({
             onChange={(e) => setNewMedicine({ ...newMedicine, genericName: e.target.value })}
             className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs"
           />
+          <select
+            value={newMedicine.medicineType}
+            onChange={(e) =>
+              setNewMedicine({ ...newMedicine, medicineType: e.target.value as MedicineCategory })
+            }
+            className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs"
+          >
+            <option value="Tablet">Tablet</option>
+            <option value="Capsule">Capsule</option>
+            <option value="Syrup">Syrup</option>
+            <option value="Injection">Injection</option>
+            <option value="Ointment">Ointment</option>
+            <option value="Drops">Drops</option>
+            <option value="Inhaler">Inhaler</option>
+            <option value="Other">Other</option>
+          </select>
           <input
             type="text"
             placeholder="Manufacturer"
             value={newMedicine.manufacturer}
             onChange={(e) => setNewMedicine({ ...newMedicine, manufacturer: e.target.value })}
+            className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs"
+          />
+          <input
+            type="url"
+            placeholder="Product Image URL (optional)"
+            value={newMedicine.imageUrl}
+            onChange={(e) => setNewMedicine({ ...newMedicine, imageUrl: e.target.value })}
             className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs"
           />
           <input
@@ -416,7 +459,7 @@ export function AdminComplianceDashboard({
             />
             <button
               type="submit"
-              className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 shrink-0"
+              className="inline-flex items-center gap-1 rounded-lg bg-[#005EA2] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#004C84] shrink-0 cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" />
               Add
@@ -430,6 +473,7 @@ export function AdminComplianceDashboard({
             <thead className="sticky top-0 bg-slate-50 text-slate-500 border-b border-slate-200">
               <tr>
                 <th className="px-3 py-2.5 font-semibold">Brand</th>
+                <th className="px-3 py-2.5 font-semibold">Type</th>
                 <th className="px-3 py-2.5 font-semibold">Generic</th>
                 <th className="px-3 py-2.5 font-semibold text-right">Qty</th>
                 {profile.type === 'hospital' && (
@@ -446,6 +490,7 @@ export function AdminComplianceDashboard({
               {profile.stock.map((item) => (
                 <tr key={item.id} className="hover:bg-slate-50">
                   <td className="px-3 py-2 font-semibold text-slate-900">{item.brandName}</td>
+                  <td className="px-3 py-2 text-slate-600">{inferMedicineCategory(item)}</td>
                   <td className="px-3 py-2 text-slate-500">{item.genericName}</td>
                   <td className="px-3 py-2 text-right tabular-nums">{item.quantity}</td>
                   {profile.type === 'hospital' && (

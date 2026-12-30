@@ -61,12 +61,12 @@ export function CounterQrStandee({ profile, onOpenPublicTab }: CounterQrStandeeP
   };
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
+    <div className="mx-auto max-w-4xl space-y-3">
       {/* Controls Bar (hidden when printing) */}
-      <div className="print:hidden flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="print:hidden flex flex-col p-3 sm:flex-row sm:items-center sm:justify-between rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
         <div>
-          <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-            <QrCode className="h-5 w-5 text-emerald-600" />
+          <h2 className="text-lg font-bold text-[#1B1B1B] flex items-center gap-2">
+            <QrCode className="h-5 w-5 text-[#005EA2]" />
             Billing Counter QR Standee Generator
           </h2>
           <p className="text-xs text-slate-500 mt-1">
@@ -93,7 +93,7 @@ export function CounterQrStandee({ profile, onOpenPublicTab }: CounterQrStandeeP
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 shadow-sm"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#005EA2] px-3 py-2 text-xs font-semibold text-white hover:bg-[#004C84] shadow-sm cursor-pointer"
           >
             <Printer className="h-4 w-4" />
             Print Counter Standee
@@ -102,20 +102,20 @@ export function CounterQrStandee({ profile, onOpenPublicTab }: CounterQrStandeeP
       </div>
 
       {/* Printable Counter Standee Card */}
-      <div className="mx-auto max-w-md rounded-3xl border-4 border-emerald-700 bg-white p-7 text-center shadow-lg print:shadow-none print:border-2">
-        <div className="inline-block rounded-full bg-emerald-700 px-4 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+      <div className="mx-auto max-w-md rounded-xl border-4 border-[#005EA2] bg-white p-3 text-center shadow-lg print:shadow-none print:border-2">
+        <div className="inline-block rounded-full bg-[#005EA2] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
           UP FSDA Statutory Compliance Display
         </div>
 
-        <h3 className="mt-4 text-2xl font-extrabold text-slate-900 leading-tight">
+        <h3 className="mt-3 text-2xl font-extrabold text-slate-900 leading-tight">
           {profile.pharmacyName}
         </h3>
         <p className="mt-1 text-xs font-medium text-slate-500">
           {profile.type === 'hospital' ? 'Hospital Pharmacy' : 'Retail Medical Store'} • {profile.district}
         </p>
 
-        <div className="my-5 flex justify-center">
-          <div className="rounded-2xl border-2 border-slate-200 bg-white p-3 shadow-inner">
+        <div className="p-3 flex justify-center">
+          <div className="rounded-xl border-2 border-slate-200 bg-white p-3 shadow-inner">
             {qrDataUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -139,11 +139,11 @@ export function CounterQrStandee({ profile, onOpenPublicTab }: CounterQrStandeeP
           No login or app required • Works with any smartphone camera
         </p>
 
-        <div className="mt-4 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-[11px] font-mono text-slate-700 break-all">
+        <div className="px-3 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-[11px] font-mono text-slate-700 break-all">
           {targetUrl}
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3 text-[11px] text-slate-600 text-left">
+        <div className="gap-3 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3 text-[11px] text-slate-600 text-left">
           <div>
             <span className="font-semibold text-slate-800">Form 20:</span> {profile.form20Number}
           </div>
@@ -160,14 +160,14 @@ export function CounterQrStandee({ profile, onOpenPublicTab }: CounterQrStandeeP
           onClick={handleCopyUrl}
           className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-50"
         >
-          {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
+          {copied ? <Check className="h-3.5 w-3.5 text-[#00833D]" /> : <Copy className="h-3.5 w-3.5" />}
           {copied ? 'URL Copied' : 'Copy Counter URL'}
         </button>
         <a
           href={`/pharmacy-compliance/p/${profile.slug}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 font-medium text-emerald-800 hover:bg-emerald-100"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#BFD9EE] bg-[#EFF6FB] px-3 py-1.5 font-medium text-[#005EA2] hover:bg-[#D9E8F6]"
         >
           <ExternalLink className="h-3.5 w-3.5" />
           Open Public Page in New Tab
